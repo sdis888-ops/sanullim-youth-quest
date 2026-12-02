@@ -9,6 +9,9 @@
 
 모든 화면 아래에 산울림청소년센터 소개 페이지 링크가 있습니다.
 
+- 배포 주소: https://sanullim-youth-quest.vercel.app/
+- GitHub 저장소: https://github.com/sdis888-ops/sanullim-youth-quest (Vercel 팀 echoyouth 에 연결, main 에 올리면 자동 배포)
+
 ## 파일 구성
 
 ```
