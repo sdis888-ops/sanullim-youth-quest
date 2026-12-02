@@ -17,13 +17,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
 /* 갈무리 픽셀 글꼴 (Galmuri, SIL Open Font License 1.1 · fonts/LICENSE.txt) */
-@font-face{font-family:Galmuri14;font-weight:400;font-display:swap;src:url("fonts/Galmuri14.woff2") format("woff2")}
-@font-face{font-family:Galmuri11;font-weight:400;font-display:swap;src:url("fonts/Galmuri11.woff2") format("woff2")}
-@font-face{font-family:Galmuri11;font-weight:700;font-display:swap;src:url("fonts/Galmuri11-Bold.woff2") format("woff2")}
-@font-face{font-family:GalmuriMono11;font-weight:400;font-display:swap;src:url("fonts/GalmuriMono11.woff2") format("woff2")}
+@font-face{font-family:Galmuri11;font-weight:400;font-display:block;src:url("fonts/Galmuri11.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2") format("woff2")}
+@font-face{font-family:Galmuri11;font-weight:700;font-display:block;src:url("fonts/Galmuri11-Bold.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2") format("woff2")}
 
 /* 계획: 한낮의 원미산(하늘 띠 + 초록 능선 + 픽셀 해) 위에 종이 같은 게임 창을 띄운다.
    스테이지마다 날씨가 바뀌고(맑음→흐림→비→무지개→맑음) 캐릭터 옷차림도 따라 바뀐다. */
@@ -35,8 +35,8 @@
   --a:#e0482f; --b:#17853f; --c:#2a6fd1;
   --cloud:#ffffff;
   --font:"Galmuri11","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --font-big:"Galmuri14","Galmuri11","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --font-mono:"GalmuriMono11","Galmuri11",ui-monospace,monospace;
+  --font-big:"Galmuri11","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-mono:"Galmuri11",ui-monospace,monospace;
   color-scheme:light;
 }
 *{box-sizing:border-box}
