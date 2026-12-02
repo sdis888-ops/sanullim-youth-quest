@@ -222,6 +222,11 @@ body[data-weather="rain"] .wx-label{color:var(--c)}
 .board h2{font-family:var(--font-big);font-weight:400;font-size:1.45rem;line-height:1.35;margin:4px 0 10px}
 .board p{color:var(--muted)}
 .board .btns{display:grid;gap:14px;margin-top:20px}
+.board .rule{margin-top:14px;padding:12px 14px;background:#fff6dc;border:2px dashed var(--amber-d);font-size:.92rem;line-height:1.6}
+.board .rule b{color:var(--ink)}
+.board .rule ul{margin:4px 0 0;padding:0;list-style:none}
+.board .rule li{padding-left:1.1em;text-indent:-1.1em}
+.board .rule li::before{content:"▸ ";color:var(--amber-d)}
 .btn small{display:block;font-weight:400;font-size:.78rem;opacity:.85}
 .btn .txt{display:flex;flex-direction:column;align-items:center}
 .side{margin-top:22px;padding-top:18px;border-top:3px dashed var(--line)}
@@ -393,7 +398,15 @@ var CONFIG = {
 
   // 지금 모집 중인 활동 (모집이 열리면 true 로 바꾸고 recruitUrl 을 채워 주세요)
   recruiting: { a: false, b: false, c: true },
-  recruitUrl: { a: "", b: "", c: "" } // c 는 위 clubRecruitUrl 을 씁니다
+  recruitUrl: { a: "", b: "", c: "" }, // c 는 위 clubRecruitUrl 을 씁니다
+  // 모집 중일 때 결과 화면에 보여 줄 신청 조건 (비워 두면 안 보임)
+  recruitRule: {
+    a: "", b: "",
+    c: "<b>📋 신청 조건</b><ul>" +
+       "<li><b>3인 이상 모이면 신청 가능</b> (부천시 관내 청년, 2008년생~1993년생)</li>" +
+       "<li>혼자서는 신청할 수 없어요.</li>" +
+       "<li>동아리원을 모집하고 싶다면 센터 담당자와 별도 협의가 필요해요. (032-344-4480)</li></ul>"
+  }
 };
 CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
 
@@ -891,7 +904,13 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
       p.textContent = "아직 2027년 모집 전이에요. 산울림 청년 활동 정보 신청서를 남겨 두면 모집이 열릴 때 가장 먼저 연락드릴게요.";
       btns.appendChild(linkBtn("", formLink(top), "청년 활동 정보 신청서 남기기", "모집이 열리면 연락받기 · 1분"));
     }
-    board.appendChild(h); board.appendChild(p); board.appendChild(btns);
+    board.appendChild(h); board.appendChild(p);
+    if (open && CONFIG.recruitRule[top]){
+      var rule = document.createElement("div"); rule.className = "rule";
+      rule.innerHTML = CONFIG.recruitRule[top];
+      board.appendChild(rule);
+    }
+    board.appendChild(btns);
 
     // 다른 클래스 중 지금 모집 중인 것 (사이드 퀘스트)
     var others = ["a","b","c"].filter(function(k){ return k !== top && CONFIG.recruiting[k] && CONFIG.recruitUrl[k]; });
@@ -899,7 +918,7 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
       var side = document.createElement("div"); side.className = "side";
       others.forEach(function(k){
         var row = document.createElement("div"); row.className = "row";
-        row.innerHTML = '<p class="small"><span class="label">SIDE QUEST</span><br><b></b> 지금 모집 중</p>';
+        row.innerHTML = '<p class="small"><span class="label">SIDE QUEST</span><br><b></b> 지금 모집 중' + (k === "c" ? ' · 3인 이상 모이면 신청' : '') + '</p>';
         row.querySelector("b").textContent = TYPES[k].name;
         var a = document.createElement("a");
         a.href = CONFIG.recruitUrl[k]; a.target = "_blank"; a.rel = "noopener"; a.className = "small";
