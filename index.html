@@ -111,7 +111,7 @@ body[data-weather="clear"] .rainbow{opacity:.75}
 .btn .arr{font-family:var(--font-mono)}
 .blink{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);color:var(--ink);padding:3px 10px;font-size:.84rem;line-height:1.6;box-shadow:3px 3px 0 rgba(29,36,51,.25)}
+.back{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);color:var(--ink);padding:3px 10px;font-size:.84rem;line-height:1.6;box-shadow:3px 3px 0 rgba(29,36,51,.25)}
 .back:hover{background:var(--amber)}
 .back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(29,36,51,.25)}
 
@@ -144,7 +144,7 @@ body[data-weather="clear"] .rainbow{opacity:.75}
 
 /* ───────── 스테이지 ───────── */
 .stagebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.stage-no{font-family:var(--font-mono);color:var(--amber-t);letter-spacing:.08em}
+.stage-no{white-space:nowrap;font-family:var(--font-mono);color:var(--amber-t);letter-spacing:.08em}
 .pips{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:18px}
 .pips i{height:12px;background:var(--paper-2);border:2px solid var(--line)}
 .pips i.on{background:var(--green);border-color:var(--green-d)}
