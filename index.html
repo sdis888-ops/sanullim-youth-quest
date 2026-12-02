@@ -181,7 +181,8 @@ body[data-weather="rain"] .wx-label{color:var(--c)}
 .opt:hover .k,.opt:focus-visible .k{background:var(--amber-d)}
 .opt.picked{border-color:var(--green-d);background:#e3f8ea}
 .opt.picked .k{background:var(--green-d)}
-.hint{margin-top:16px;font-size:.78rem;color:var(--dim);font-family:var(--font-mono);text-align:center}
+.quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.hint{font-size:.78rem;color:var(--dim);font-family:var(--font-mono);text-align:right}
 
 /* ───────── 결과 ───────── */
 .result{--rc:var(--c)}
@@ -297,7 +298,6 @@ body[data-weather="rain"] .wx-label{color:var(--c)}
   <section id="quiz" class="screen" hidden aria-labelledby="qtext">
     <div class="box">
       <div class="stagebar">
-        <button id="backBtn" class="back" type="button">◀ 이전 스테이지</button>
         <span id="stageNo" class="stage-no"></span>
       </div>
       <div class="pips" id="pips" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="진행도"></div>
@@ -310,7 +310,10 @@ body[data-weather="rain"] .wx-label{color:var(--c)}
         <h2 id="qtext" class="qtext" aria-live="polite"></h2>
       </div>
       <div id="opts" class="opts"></div>
-      <p class="hint">TAP 또는 KEY 1 · 2 · 3</p>
+      <div class="quiz-foot">
+        <button id="backBtn" class="back" type="button">◀ 이전 스테이지</button>
+        <p class="hint">TAP 또는 KEY 1 · 2 · 3</p>
+      </div>
     </div>
   </section>
 
