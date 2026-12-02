@@ -1,0 +1,8 @@
+Galmuri (갈무리) pixel font
+Copyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev), with Reserved Font Name "Galmuri".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+License text and FAQ: https://openfontlicense.org/open-font-license-official-text/
+Source: https://github.com/quiple/galmuri (npm: galmuri@2.40.3)
+
+The font files in this folder are unmodified copies used only to display this web page.

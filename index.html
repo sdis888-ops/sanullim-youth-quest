@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>산울림 청년 퀘스트 · 나에게 맞는 청년 활동 찾기</title>
+<meta name="description" content="8개의 스테이지를 지나면 나에게 딱 맞는 청년 활동이 나와요. 청소년활동가, 산울림 청년크루, 청년 동아리 중 나의 클래스는?">
+<meta name="theme-color" content="#0b1026">
+
+<!-- 공유 미리보기 (카카오톡·인스타 DM 등). 배포 주소가 바뀌면 아래 두 줄의 주소도 같이 바꿔 주세요. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="산울림 청년 퀘스트 · 나에게 맞는 청년 활동은?">
+<meta property="og:description" content="8 STAGE, 약 2분. 청소년활동가 · 산울림 청년크루 · 청년 동아리 중 나의 클래스를 찾아보세요.">
+<meta property="og:url" content="https://sanullim-youth-quest.vercel.app/">
+<meta property="og:image" content="https://sanullim-youth-quest.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<style>
+/* 갈무리 픽셀 글꼴 (Galmuri, SIL Open Font License 1.1 · fonts/LICENSE.txt) */
+@font-face{font-family:Galmuri14;font-weight:400;font-display:swap;src:url("fonts/Galmuri14.woff2") format("woff2")}
+@font-face{font-family:Galmuri11;font-weight:400;font-display:swap;src:url("fonts/Galmuri11.woff2") format("woff2")}
+@font-face{font-family:Galmuri11;font-weight:700;font-display:swap;src:url("fonts/Galmuri11-Bold.woff2") format("woff2")}
+@font-face{font-family:GalmuriMono11;font-weight:400;font-display:swap;src:url("fonts/GalmuriMono11.woff2") format("woff2")}
+
+:root{
+  --night-0:#070a1c; --night-1:#0b1026; --night-2:#141a3d; --night-3:#24204f; --night-4:#3b2a5e;
+  --ink:#eef1ff; --muted:#9aa3c7; --dim:#5f678f; --line:#2c3566;
+  --panel:#0e1433; --panel-2:#151d45;
+  --green:#3ee07f; --green-d:#1f8f4c; --amber:#ffbe3b; --amber-d:#b97a10;
+  --a:#ff6f5b; --a-d:#b8382a;   /* 청소년활동가 */
+  --b:#3ee07f; --b-d:#1f8f4c;   /* 산울림 청년크루 */
+  --c:#5aa9ff; --c-d:#2a62b8;   /* 청년 동아리 */
+  --font:"Galmuri11","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-big:"Galmuri14","Galmuri11","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-mono:"GalmuriMono11","Galmuri11",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--night-1);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.75;min-height:100vh;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ───────── 배경: 원미산 밤하늘 ───────── */
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,var(--night-0) 0 18%,var(--night-1) 18% 36%,var(--night-2) 36% 54%,var(--night-3) 54% 70%,var(--night-4) 70% 100%)}
+.stars i{position:absolute;width:3px;height:3px;background:#fff;opacity:.7;animation:twinkle 3s steps(2) infinite}
+.stars i.big{width:4px;height:4px;box-shadow:0 0 6px #fff}
+@keyframes twinkle{50%{opacity:.15}}
+.moon{position:absolute;top:9%;right:9%;width:44px;height:44px;background:var(--amber);
+  box-shadow:0 0 0 4px #ffd77a,0 0 40px rgba(255,190,59,.45);
+  clip-path:polygon(8px 0,36px 0,36px 4px,40px 4px,40px 8px,44px 8px,44px 36px,40px 36px,40px 40px,36px 40px,36px 44px,8px 44px,8px 40px,4px 40px,4px 36px,0 36px,0 8px,4px 8px,4px 4px,8px 4px)}
+.moon::after{content:"";position:absolute;left:10px;top:14px;width:8px;height:8px;background:#e9a82a;box-shadow:16px 10px 0 -1px #e9a82a,6px 18px 0 -2px #e9a82a}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:46vh;min-height:260px}
+.flies i{position:absolute;width:4px;height:4px;background:#f6ff8a;box-shadow:0 0 8px 2px rgba(246,255,138,.6);animation:fly 7s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(0,0);opacity:.2}25%{opacity:1}50%{transform:translate(24px,-30px);opacity:.4}75%{opacity:1}}
+.crt{position:fixed;inset:0;z-index:50;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.18) 2px 3px);mix-blend-mode:multiply}
+.crt::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 60%,rgba(0,0,0,.45) 100%)}
+
+/* ───────── HUD ───────── */
+.hud{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px;background:rgba(7,10,28,.82);border-bottom:2px solid var(--line);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hud .logo{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;color:var(--green);text-decoration:none;white-space:nowrap}
+.hud .logo b{color:var(--amber);font-weight:400}
+.hud nav{display:flex;gap:8px;align-items:center}
+.hud a.chip{font-size:.78rem;color:var(--muted);text-decoration:none;padding:4px 10px;border:2px solid var(--line);white-space:nowrap}
+.hud a.chip:hover{color:var(--ink);border-color:var(--muted)}
+
+/* ───────── 공통 레이아웃 ───────── */
+.wrap{position:relative;z-index:10;max-width:640px;margin:0 auto;padding:28px 16px 72px}
+.box{position:relative;background:var(--panel);border:4px solid var(--ink);padding:26px 22px;
+  box-shadow:0 0 0 4px var(--night-0),8px 8px 0 4px rgba(0,0,0,.45)}
+.box + .box{margin-top:28px}
+.label{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.12em;color:var(--amber)}
+.glow-g{color:var(--green);text-shadow:0 0 12px rgba(62,224,127,.55),3px 3px 0 #0b3b22}
+.glow-a{color:var(--amber);text-shadow:0 0 12px rgba(255,190,59,.5),3px 3px 0 #5a3a05}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;
+  border:0;background:var(--green);color:#06210f;font-weight:700;font-size:1rem;text-decoration:none;text-align:center;line-height:1.4;
+  box-shadow:inset -4px -4px 0 var(--green-d),0 0 0 3px var(--night-0);transition:transform .06s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(3px);box-shadow:inset 4px 4px 0 var(--green-d),0 0 0 3px var(--night-0)}
+.btn.amber{background:var(--amber);color:#2b1a00;box-shadow:inset -4px -4px 0 var(--amber-d),0 0 0 3px var(--night-0)}
+.btn.amber:active{box-shadow:inset 4px 4px 0 var(--amber-d),0 0 0 3px var(--night-0)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 3px var(--muted)}
+.btn.ghost:active{box-shadow:inset 0 0 0 3px var(--ink)}
+.btn.block{display:flex;width:100%}
+.btn[aria-disabled="true"]{background:var(--panel-2);color:var(--dim);box-shadow:inset 0 0 0 3px var(--line);cursor:not-allowed;filter:none;transform:none}
+.btn .arr{font-family:var(--font-mono)}
+
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ───────── 타이틀 화면 ───────── */
+.title{text-align:center;padding-top:34px}
+.title h1{font-family:var(--font-big);font-weight:400;font-size:clamp(2.1rem,9vw,3.4rem);line-height:1.2;margin:12px 0 4px}
+.title h1 span{display:block}
+.title .sub{font-size:1.05rem;color:var(--ink)}
+.hero-sprite{width:96px;height:128px;margin:26px auto 18px;animation:bob 1.2s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.loader{width:min(280px,80%);height:22px;margin:0 auto;border:3px solid var(--ink);padding:3px;background:var(--night-0)}
+.loader i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--green) 0 10px,transparent 10px 12px);animation:load 1.4s steps(14) both}
+@keyframes load{from{width:0}to{width:100%}}
+.ready{font-family:var(--font-mono);color:var(--green);margin:10px 0 0;min-height:1.75em;letter-spacing:.1em}
+.title .lead{max-width:30em;margin:18px auto 0;color:var(--muted)}
+.classes{display:grid;gap:12px;margin:26px 0 26px;text-align:left}
+.cls{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--panel-2);border:3px solid var(--line)}
+.cls svg{width:36px;height:48px;flex:none}
+.cls .nm{font-weight:700;line-height:1.35}
+.cls .ds{font-size:.84rem;color:var(--muted);line-height:1.5}
+.cls .grow{flex:1;min-width:0}
+.badge{flex:none;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em;padding:3px 8px;border:2px solid currentColor;white-space:nowrap;line-height:1.5}
+.badge.open{color:var(--amber);background:rgba(255,190,59,.1)}
+.badge.soon{color:var(--dim)}
+.cls.a{border-left-color:var(--a)} .cls.b{border-left-color:var(--b)} .cls.c{border-left-color:var(--c)}
+.cls.a .nm{color:var(--a)} .cls.b .nm{color:var(--b)} .cls.c .nm{color:var(--c)}
+.meta{margin-top:16px;font-family:var(--font-mono);font-size:.78rem;color:var(--dim);letter-spacing:.05em}
+
+/* ───────── 스테이지(질문) ───────── */
+.stagebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.stage-no{font-family:var(--font-mono);color:var(--amber);letter-spacing:.08em}
+.back{background:none;border:0;color:var(--muted);padding:8px 2px;font-size:.9rem}
+.back:hover{color:var(--ink)}
+.back[disabled]{visibility:hidden}
+.pips{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:22px}
+.pips i{height:12px;background:var(--night-0);border:2px solid var(--line)}
+.pips i.on{background:var(--green);border-color:var(--green)}
+.pips i.now{background:var(--amber);border-color:var(--amber);animation:blink 1s steps(1) infinite}
+.dialog{position:relative;border:3px solid var(--ink);background:var(--night-0);padding:22px 18px 18px;margin-bottom:22px;min-height:120px}
+.dialog .who{position:absolute;top:-15px;left:12px;background:var(--ink);color:var(--night-0);font-size:.78rem;padding:0 10px;font-weight:700;line-height:1.9}
+.qtext{font-family:var(--font-big);font-weight:400;font-size:clamp(1.15rem,4.6vw,1.4rem);line-height:1.6}
+.qtext .caret{display:inline-block;width:.55em;height:1em;background:var(--ink);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
+.opts{display:grid;gap:12px}
+.opt{position:relative;display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px 14px 14px;
+  background:var(--panel-2);border:3px solid var(--line);line-height:1.6;font-size:1rem;transition:border-color .1s,background .1s}
+.opt .k{flex:none;font-family:var(--font-mono);font-size:.8rem;color:var(--night-0);background:var(--muted);padding:0 6px;margin-top:3px;line-height:1.7}
+.opt .cur{position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--amber);opacity:0;font-family:var(--font-mono)}
+.opt:hover,.opt:focus-visible{border-color:var(--amber);background:#1b2352;outline:0}
+.opt:hover .cur,.opt:focus-visible .cur,.opt.picked .cur{opacity:1}
+.opt:hover .k,.opt:focus-visible .k{background:var(--amber)}
+.opt.picked{border-color:var(--green);background:#123327}
+.opt.picked .k{background:var(--green)}
+.hint{margin-top:16px;font-size:.78rem;color:var(--dim);font-family:var(--font-mono);text-align:center}
+
+/* ───────── 결과 ───────── */
+.result{--rc:var(--c);--rd:var(--c-d)}
+.result.a{--rc:var(--a);--rd:var(--a-d)} .result.b{--rc:var(--b);--rd:var(--b-d)} .result.c{--rc:var(--c);--rd:var(--c-d)}
+.unlock{text-align:center}
+.unlock .flash{font-family:var(--font-mono);color:var(--amber);letter-spacing:.14em;font-size:.9rem}
+.unlock .friend{font-size:.9rem;color:var(--muted);margin-top:6px}
+.unlock svg{width:112px;height:150px;margin:18px auto 10px;display:block;animation:pop .5s steps(5) both, bob 1.2s steps(2) .5s infinite}
+@keyframes pop{0%{transform:scale(.2)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.unlock .is{font-size:.92rem;color:var(--muted)}
+.unlock h2{font-family:var(--font-big);font-weight:400;font-size:clamp(2rem,9vw,2.8rem);line-height:1.25;color:var(--rc);text-shadow:0 0 14px color-mix(in srgb,var(--rc) 55%,transparent),3px 3px 0 var(--night-0);margin:4px 0 6px}
+.unlock .tag{font-weight:700}
+.skills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.skills li{font-size:.84rem;padding:2px 10px;border:2px solid var(--rc);color:var(--rc)}
+.desc{margin-top:22px;padding:16px;border:3px dashed var(--line);color:var(--ink)}
+.sec{margin-top:24px}
+.sec h3{font-family:var(--font-mono);font-weight:400;font-size:.86rem;letter-spacing:.1em;color:var(--amber);margin-bottom:10px}
+.sec ul.list{display:grid;gap:8px}
+.sec ul.list li{position:relative;padding-left:22px}
+.sec ul.list li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--rc)}
+.stats{display:grid;gap:14px}
+.stat .row{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;margin-bottom:6px}
+.stat .row b{font-family:var(--font-mono);font-weight:400}
+.stat .track{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.stat .track i{height:14px;background:var(--night-0);border:2px solid var(--line)}
+.stat.a .track i.on{background:var(--a);border-color:var(--a)}
+.stat.b .track i.on{background:var(--b);border-color:var(--b)}
+.stat.c .track i.on{background:var(--c);border-color:var(--c)}
+.second{margin-top:12px;font-size:.86rem;color:var(--muted)}
+
+/* 퀘스트 보드 */
+.board{border-color:var(--amber)}
+.board .head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.board h2{font-family:var(--font-big);font-weight:400;font-size:1.45rem;line-height:1.35;margin:4px 0 10px}
+.board p{color:var(--muted)}
+.board .btns{display:grid;gap:14px;margin-top:20px}
+.btn small{display:block;font-weight:400;font-size:.78rem;opacity:.85}
+.btn .txt{display:flex;flex-direction:column;align-items:center}
+.side{margin-top:22px;padding-top:18px;border-top:3px dashed var(--line)}
+.side .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.side a{color:var(--c)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.toast{min-height:1.6em;margin-top:12px;font-size:.88rem;color:var(--green);text-align:center}
+.note{margin-top:20px;font-size:.8rem;color:var(--dim)}
+.sharebox{width:100%;min-height:90px;margin-top:8px;padding:10px 12px;background:var(--night-0);color:var(--ink);border:3px solid var(--line);font:inherit;font-size:.88rem}
+
+/* 푸터 */
+.foot{position:relative;z-index:10;text-align:center;padding:0 16px 48px;font-size:.84rem;color:var(--muted)}
+.foot a{color:var(--ink)}
+.foot .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-bottom:8px}
+
+.screen{animation:fadein .3s steps(4)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+@media (max-width:420px){
+  .box{padding:22px 16px}
+  .actions{grid-template-columns:1fr}
+  .opt .cur{display:none}
+  .hud a.chip.hide-sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="scene" aria-hidden="true">
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+  <svg class="hills" id="hills" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges"></svg>
+  <div class="flies" id="flies"></div>
+</div>
+<div class="crt" aria-hidden="true"></div>
+
+<header class="hud">
+  <a class="logo" href="./" aria-label="처음으로">SANULLIM<b>.EXE</b> · 청년 퀘스트</a>
+  <nav>
+    <a class="chip" id="hudCenter" href="https://sanullim-youth-center.vercel.app/" target="_blank" rel="noopener">센터 소개 ↗</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ① 타이틀 -->
+  <section id="intro" class="screen" aria-labelledby="introTitle">
+    <div class="box title">
+      <p class="label">PLAYER 1 · 2027 SEASON</p>
+      <h1 id="introTitle"><span class="glow-g">산울림</span><span class="glow-a">청년 퀘스트</span></h1>
+      <p class="sub">나에게 딱 맞는 청년 활동은?</p>
+      <svg class="hero-sprite" id="heroSprite" viewBox="0 0 12 16" shape-rendering="crispEdges" aria-hidden="true"></svg>
+      <div class="loader" aria-hidden="true"><i id="loadFill"></i></div>
+      <p class="ready" id="ready" aria-hidden="true">LOADING...</p>
+      <p class="lead">8개의 스테이지에서 평소 내 모습과 가장 가까운 답을 골라 주세요. 정답은 없어요. 마지막에 나의 청년 활동 클래스가 열려요.</p>
+
+      <ul class="classes" aria-label="선택 가능한 클래스">
+        <li class="cls a"><svg viewBox="0 0 12 16" shape-rendering="crispEdges" data-sprite="a" aria-hidden="true"></svg>
+          <div class="grow"><p class="nm">청소년활동가</p><p class="ds">청소년과 함께 판을 짜는 사람</p></div>
+          <span class="badge soon" data-badge="a"></span></li>
+        <li class="cls b"><svg viewBox="0 0 12 16" shape-rendering="crispEdges" data-sprite="b" aria-hidden="true"></svg>
+          <div class="grow"><p class="nm">산울림 청년크루</p><p class="ds">갓생 말고 숲생, 쉬면서 가까워지는 사람</p></div>
+          <span class="badge soon" data-badge="b"></span></li>
+        <li class="cls c"><svg viewBox="0 0 12 16" shape-rendering="crispEdges" data-sprite="c" aria-hidden="true"></svg>
+          <div class="grow"><p class="nm">청년 동아리</p><p class="ds">하고 싶은 걸 직접 만들어 가는 사람</p></div>
+          <span class="badge soon" data-badge="c"></span></li>
+      </ul>
+
+      <button id="startBtn" class="btn block" type="button"><span class="arr">▶</span> PRESS START · 시작하기</button>
+      <p class="meta">8 STAGE · 약 2분 · 키보드 1·2·3 으로도 골라요</p>
+    </div>
+  </section>
+
+  <!-- ② 스테이지 -->
+  <section id="quiz" class="screen" hidden aria-labelledby="qtext">
+    <div class="box">
+      <div class="stagebar">
+        <button id="backBtn" class="back" type="button">◀ 이전 스테이지</button>
+        <span id="stageNo" class="stage-no"></span>
+      </div>
+      <div class="pips" id="pips" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="진행도"></div>
+      <div class="dialog">
+        <span class="who">숲지기</span>
+        <h2 id="qtext" class="qtext" aria-live="polite"></h2>
+      </div>
+      <div id="opts" class="opts"></div>
+      <p class="hint">TAP 또는 KEY 1 · 2 · 3</p>
+    </div>
+  </section>
+
+  <!-- ③ 결과 -->
+  <section id="result" class="screen result" hidden aria-live="polite">
+    <div class="box">
+      <div class="unlock">
+        <p class="flash blink" id="rFlash">★ CLASS UNLOCKED ★</p>
+        <p class="friend" id="rFriend" hidden>친구가 공유한 결과예요</p>
+        <svg id="rSprite" viewBox="0 0 12 16" shape-rendering="crispEdges" aria-hidden="true"></svg>
+        <p class="is" id="rIs">나의 청년 활동 클래스는</p>
+        <h2 id="rName"></h2>
+        <p id="rTag" class="tag"></p>
+        <ul id="rChips" class="skills" aria-label="주요 스킬"></ul>
+      </div>
+      <p id="rDesc" class="desc"></p>
+      <div class="sec">
+        <h3>▸ QUEST LIST · 이런 활동을 해요</h3>
+        <ul id="rDo" class="list"></ul>
+      </div>
+      <div class="sec">
+        <h3>▸ BEST PLAYER · 이런 사람에게 잘 맞아요</h3>
+        <ul id="rFit" class="list"></ul>
+      </div>
+      <div class="sec" id="statSec">
+        <h3>▸ STATUS · 내 답변 분포</h3>
+        <div id="stats" class="stats"></div>
+        <p id="rSecond" class="second"></p>
+      </div>
+    </div>
+
+    <!-- 퀘스트 보드: 모집 링크 -->
+    <div class="box board" id="board"></div>
+
+    <div class="box">
+      <div class="actions">
+        <button id="shareBtn" class="btn amber" type="button">결과 공유하기</button>
+        <button id="retryBtn" class="btn ghost" type="button">CONTINUE? · 다시 하기</button>
+      </div>
+      <p id="toast" class="toast" role="status"></p>
+      <textarea id="shareBox" class="sharebox" hidden readonly aria-label="공유용 결과 문구"></textarea>
+      <p class="note">재미로 보는 테스트예요. 모집 대상·일정·혜택은 해마다 달라질 수 있으니 모집 공고와 센터 안내를 꼭 확인해 주세요.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="row">
+    <a id="footCenter" href="https://sanullim-youth-center.vercel.app/" target="_blank" rel="noopener">산울림청소년센터 알아보기 ↗</a>
+    <span>문의 <a href="tel:0323444480">032-344-4480</a></span>
+  </div>
+  <p>부천시 설립 · 부천여성청소년재단 운영 · 산울림청소년센터 지역이음 청년사업</p>
+</footer>
+
+<script>
+/* ================================================================
+   설정 — 링크는 여기만 바꾸면 돼요
+   ================================================================ */
+var CONFIG = {
+  // 2027 청년 동아리 모집 공고 (노션)
+  clubRecruitUrl: "https://sanullim-youth-crew.notion.site/eebe1c8982448226ba4581a562551abb?source=copy_link",
+
+  // 산울림 청년 활동 정보 신청서 (구글폼 '응답 링크', .../viewform 으로 끝나는 주소)
+  infoFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScWkWSf6aD0uZi4PCeEuMF8Mz_poQzU5f0s5ZC2e1NOb2ck_w/viewform",
+
+  // (선택) 구글폼 '테스트 결과' 문항의 미리 채우기 번호. 예: "entry.123456789"
+  //  넣어 두면 신청서를 열 때 테스트 결과가 자동으로 선택돼요.
+  infoFormResultEntry: "entry.1159333403",
+
+  // 산울림청소년센터 소개 페이지
+  centerUrl: "https://sanullim-youth-center.vercel.app/",
+
+  // 지금 모집 중인 활동 (모집이 열리면 true 로 바꾸고 recruitUrl 을 채워 주세요)
+  recruiting: { a: false, b: false, c: true },
+  recruitUrl: { a: "", b: "", c: "" } // c 는 위 clubRecruitUrl 을 씁니다
+};
+CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
+
+(function(){
+  "use strict";
+
+  var TYPES = {
+    a: {
+      name: "청소년활동가",
+      tag: "청소년과 함께 판을 짜는 사람",
+      chips: ["기획", "소통", "책임감", "현장 경험"],
+      desc: "당신은 누군가의 성장 옆에서 힘이 나는 타입이에요. 역할을 맡으면 끝까지 챙기고, 사람의 이야기를 듣고 프로그램으로 바꾸는 일에 보람을 느껴요. 청소년이 주인공이 되는 현장에서 가장 빛나요.",
+      doList: [
+        "청소년 프로그램을 함께 기획하고 현장에서 운영해요",
+        "맡은 역할이 분명하고, 활동 뒤에 돌아보며 다음을 준비해요",
+        "청소년과 직접 만나며 진로 역량과 현장 경험을 쌓아요"
+      ],
+      fitList: [
+        "사람을 돕고 가르치는 일에서 보람을 느끼는 사람",
+        "책임을 맡는 것이 부담보다 동기가 되는 사람",
+        "청소년 분야 진로를 가볍게 경험해 보고 싶은 사람"
+      ]
+    },
+    b: {
+      name: "산울림 청년크루",
+      tag: "갓생 말고 숲생, 쉬면서 가까워지는 사람",
+      chips: ["아웃도어", "회복", "네트워킹", "성장 일기"],
+      desc: "당신에게 지금 필요한 건 빡빡한 계획보다 숨 쉴 틈이에요. 걷고 뛰고 캠핑하며 몸을 움직이면 마음도 풀리고, 편한 사람들과 천천히 가까워질 때 가장 오래 가요. 부담 없이 시작해서 꾸준히 이어가는 활동이 잘 맞아요.",
+      doList: [
+        "등산, 러닝, 오리엔티어링 같은 아웃도어 활동을 함께 해요",
+        "센터의 야영장과 뒷산에서 체력도 기르고 쉬어 가요",
+        "노션에 활동을 기록하며 성장 일기를 남겨요",
+        "원하면 청소년활동 지도자 활동으로 이어갈 수 있어요"
+      ],
+      fitList: [
+        "공부, 취업 준비, 일에 지쳐 자연 속에서 쉬고 싶은 사람",
+        "경력이나 자격 없이 가볍게 시작하고 싶은 사람",
+        "운동을 핑계로 편한 친구를 만들고 싶은 사람"
+      ]
+    },
+    c: {
+      name: "청년 동아리",
+      tag: "하고 싶은 걸 직접 만들어 가는 사람",
+      chips: ["주도성", "관심사", "프로젝트", "결과물"],
+      desc: "당신은 시키는 일보다 내가 정한 일에서 에너지가 나는 타입이에요. 관심사가 닮은 사람들과 모여 아이디어를 내고, 눈에 보이는 결과물까지 만들어 낼 때 가장 신나요. 판을 깔아 주기보다 같이 깔 때 잘 맞아요.",
+      doList: [
+        "같은 관심사의 청년들과 모여 주제를 직접 정해요",
+        "정기 모임과 프로젝트로 활동을 이어 가요",
+        "영상, 공연, 글, 전시 같은 결과물을 함께 만들어요"
+      ],
+      fitList: [
+        "해 보고 싶은 게 이미 머릿속에 있는 사람",
+        "정해진 프로그램보다 자유롭게 설계하는 걸 좋아하는 사람",
+        "취향이 맞는 동료와 오래 같이 만들고 싶은 사람"
+      ]
+    }
+  };
+
+  // w: 가중치. 마지막 문항은 지금 마음과 가장 가까운 문장이라 조금 더 크게 반영해요.
+  var QUESTIONS = [
+    { q: "갑자기 주말 하루가 통째로 비었어요. 가장 끌리는 건?", w: 1, opts: [
+      { t: "누군가를 돕거나 가르칠 일이 있으면 괜히 설레요", k: "a" },
+      { t: "산이나 공원에서 몸을 움직이고 멍 때리고 싶어요", k: "b" },
+      { t: "해 보고 싶던 걸 친구들과 같이 시작해 보고 싶어요", k: "c" }
+    ]},
+    { q: "단톡방에 \"이번 행사 누가 맡을래?\"가 올라왔어요.", w: 1, opts: [
+      { t: "제가 해 볼게요. 일정표부터 짤게요", k: "a" },
+      { t: "사람이 모이면 가볍게 같이할게요", k: "b" },
+      { t: "하고 싶은 사람끼리 모여서 아이디어부터 내 봐요", k: "c" }
+    ]},
+    { q: "활동하면서 꼭 얻고 싶은 건?", w: 1, opts: [
+      { t: "현장에서 쌓는 진짜 경험과 진로 역량", k: "a" },
+      { t: "지친 마음의 회복과 기댈 수 있는 사람들", k: "b" },
+      { t: "같은 관심사의 동료와 내가 만든 결과물", k: "c" }
+    ]},
+    { q: "청소년과 함께하는 자리에 갔어요. 나는 어떤 사람일까요?", w: 1, opts: [
+      { t: "먼저 말을 걸고 눈높이에 맞춰 분위기를 풀어요", k: "a" },
+      { t: "옆에서 같이 걷고 뛰면서 자연스럽게 친해져요", k: "b" },
+      { t: "같이 만들 거리를 정해 두면 훨씬 편하게 어울려요", k: "c" }
+    ]},
+    { q: "어떤 활동 리듬이 제일 편해요?", w: 1, opts: [
+      { t: "맡은 역할이 분명하고 책임지고 이어 가는 활동", k: "a" },
+      { t: "가볍게 나가고, 빠져도 부담이 적은 활동", k: "b" },
+      { t: "우리끼리 주기와 목표를 정하는 프로젝트형 활동", k: "c" }
+    ]},
+    { q: "활동 기록은 이렇게 남기고 싶어요.", w: 1, opts: [
+      { t: "끝나고 평가와 회고를 정리해서 다음에 반영해요", k: "a" },
+      { t: "사진 몇 장과 짧은 일기로 가볍게 남겨요", k: "b" },
+      { t: "영상, 글, 공연 같은 결과물로 남겨요", k: "c" }
+    ]},
+    { q: "스트레스를 푸는 나만의 방법은?", w: 1, opts: [
+      { t: "사람들과 이야기하며 의미를 찾을 때 풀려요", k: "a" },
+      { t: "자연 속에서 걷거나 뛰거나 캠핑할 때 풀려요", k: "b" },
+      { t: "좋아하는 취미에 푹 빠져 있을 때 풀려요", k: "c" }
+    ]},
+    { q: "지금 내 마음과 가장 가까운 문장은?", w: 1.5, opts: [
+      { t: "\"누군가에게 도움이 되는 일을 하고 싶어\"", k: "a" },
+      { t: "\"요즘 너무 지쳤어. 숨 쉴 곳이 필요해\"", k: "b" },
+      { t: "\"나 진짜 해 보고 싶은 게 있어\"", k: "c" }
+    ]}
+  ];
+  var TOTAL_W = QUESTIONS.reduce(function(s,q){ return s + q.w; }, 0);
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var intro = $("intro"), quiz = $("quiz"), result = $("result");
+  var idx = 0, picks = [], locked = false, typeTimer = null, lastTop = null;
+
+  /* ───────── 픽셀 스프라이트 ───────── */
+  var PAL = { K:"#10131f", S:"#f2c39b", H:"#3a2418", M:"#c4584a", P:"#2a3352", W:"#ffffff", Y:"#ffd84a", A:"#4f7a3a", G:"#8a9bb8" };
+  var BODY_COLOR = { p:"#8a7cff", a:"#ff6f5b", b:"#3ee07f", c:"#5aa9ff" };
+  var SPRITES = {
+    // 기본 플레이어
+    p: [
+      "............",
+      "...HHHHHH...",
+      "..HHHHHHHH..",
+      "..HSSSSSSH..",
+      "..SSKSSKSS..",
+      "..SSSSSSSS..",
+      "...SSMMSS...",
+      "....SSSS....",
+      "..CCCCCCCC..",
+      ".CCCCCCCCCC.",
+      ".SCCCCCCCCS.",
+      ".SCCCCCCCCS.",
+      "..PPPPPPPP..",
+      "..PPP..PPP..",
+      "..PPP..PPP..",
+      "..KKK..KKK.."
+    ],
+    // 청소년활동가: 호루라기 목걸이
+    a: [
+      "............",
+      "...HHHHHH...",
+      "..HHHHHHHH..",
+      "..HSSSSSSH..",
+      "..SSKSSKSS..",
+      "..SSSSSSSS..",
+      "...SSMMSS...",
+      "....SSSS....",
+      "..CWCCCCWC..",
+      ".CCCWCCWCCC.",
+      ".SCCCWWCCCS.",
+      ".SCCCYYCCCS.",
+      "..PPPPPPPP..",
+      "..PPP..PPP..",
+      "..PPP..PPP..",
+      "..KKK..KKK.."
+    ],
+    // 산울림 청년크루: 레인저 모자 + 배낭 끈
+    b: [
+      "....AAAA....",
+      "...AAAAAA...",
+      "AAAAAAAAAAAA",
+      "..HSSSSSSH..",
+      "..SSKSSKSS..",
+      "..SSSSSSSS..",
+      "...SSMMSS...",
+      "....SSSS....",
+      "..CKCCCCKC..",
+      ".CCKCCCCKCC.",
+      ".SCKCCCCKCS.",
+      ".SCKCCCCKCS.",
+      "..PPPPPPPP..",
+      "..PPP..PPP..",
+      "..PPP..PPP..",
+      "..KKK..KKK.."
+    ],
+    // 청년 동아리: 헤드폰 + 별
+    c: [
+      "............",
+      "...HHHHHH...",
+      "..KHHHHHHK..",
+      ".KHSSSSSSHK.",
+      ".KSSKSSKSSK.",
+      "..SSSSSSSS..",
+      "...SSMMSS...",
+      "....SSSS....",
+      "..CCCCCCCC..",
+      ".CCCCYCCCCC.",
+      ".SCCCYYYCCS.",
+      ".SCCCCYCCCS.",
+      "..PPPPPPPP..",
+      "..PPP..PPP..",
+      "..PPP..PPP..",
+      "..KKK..KKK.."
+    ]
+  };
+  function drawSprite(svg, key){
+    var rows = SPRITES[key], out = "";
+    for (var y = 0; y < rows.length; y++){
+      for (var x = 0; x < rows[y].length; x++){
+        var ch = rows[y][x];
+        if (ch === ".") continue;
+        var fill = ch === "C" ? BODY_COLOR[key] : PAL[ch];
+        out += '<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+fill+'"/>';
+      }
+    }
+    svg.innerHTML = out;
+  }
+
+  /* ───────── 배경 장면 ───────── */
+  function buildScene(){
+    var stars = $("stars"), html = "";
+    for (var i = 0; i < 70; i++){
+      var big = Math.random() < .15;
+      html += '<i class="'+(big?"big":"")+'" style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*55).toFixed(2)+'%;animation-delay:'+(Math.random()*3).toFixed(2)+'s"></i>';
+    }
+    stars.innerHTML = html;
+
+    // 원미산 실루엣 + 소나무 (픽셀 단위로 계단식)
+    var W = 200, H = 80, svg = $("hills"), s = "";
+    svg.setAttribute("viewBox", "0 0 "+W+" "+H);
+    function ridge(seed, base, amp, color){
+      var r = "";
+      for (var x = 0; x < W; x++){
+        var h = base + amp*Math.sin((x+seed)/17) + amp*.5*Math.sin((x+seed*3)/7.3) + amp*.25*Math.sin((x+seed)/3.1);
+        h = Math.round(h);
+        r += '<rect x="'+x+'" y="'+(H-h)+'" width="1.05" height="'+h+'" fill="'+color+'"/>';
+      }
+      return r;
+    }
+    s += ridge(3, 38, 9, "#2a2456");
+    s += ridge(41, 26, 7, "#1a1840");
+    // 소나무
+    var trees = "";
+    for (var t = 0; t < 26; t++){
+      var tx = Math.floor(Math.random()*W), th = 6 + Math.floor(Math.random()*7), ty = H - 14 - Math.floor(Math.random()*6);
+      for (var k = 0; k < th; k++){
+        var half = Math.floor(k/2);
+        trees += '<rect x="'+(tx-half)+'" y="'+(ty-th+k)+'" width="'+(half*2+1)+'" height="1.05" fill="#0f1a2e"/>';
+      }
+      trees += '<rect x="'+tx+'" y="'+ty+'" width="1" height="2" fill="#0f1a2e"/>';
+    }
+    s += trees;
+    s += ridge(77, 14, 3, "#0b0f22");
+    svg.innerHTML = s;
+
+    var flies = $("flies"), f = "";
+    for (var j = 0; j < 12; j++){
+      f += '<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(55+Math.random()*40).toFixed(1)+'%;animation-delay:'+(Math.random()*7).toFixed(1)+'s;animation-duration:'+(5+Math.random()*5).toFixed(1)+'s"></i>';
+    }
+    flies.innerHTML = f;
+  }
+
+  /* ───────── 화면 전환 ───────── */
+  function show(el){
+    [intro, quiz, result].forEach(function(s){ s.hidden = (s !== el); });
+    window.scrollTo(0, 0);
+  }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length-1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  function typeText(el, text){
+    clearInterval(typeTimer);
+    if (REDUCED){ el.textContent = text; return; }
+    var i = 0;
+    el.textContent = "";
+    var caret = document.createElement("span"); caret.className = "caret";
+    var node = document.createTextNode("");
+    el.appendChild(node); el.appendChild(caret);
+    typeTimer = setInterval(function(){
+      i++;
+      node.nodeValue = text.slice(0, i);
+      if (i >= text.length){ clearInterval(typeTimer); }
+    }, 28);
+  }
+
+  function renderPips(){
+    var p = $("pips"), h = "";
+    for (var i = 0; i < QUESTIONS.length; i++){
+      h += '<i class="'+(i < idx ? "on" : (i === idx ? "now" : ""))+'"></i>';
+    }
+    p.innerHTML = h;
+    p.setAttribute("aria-valuenow", idx);
+  }
+
+  function renderQ(){
+    var q = QUESTIONS[idx];
+    $("stageNo").textContent = "STAGE " + (idx+1) + " / " + QUESTIONS.length;
+    $("backBtn").disabled = idx === 0;
+    renderPips();
+    typeText($("qtext"), q.q);
+    var box = $("opts"); box.innerHTML = "";
+    shuffle(q.opts).forEach(function(o, n){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.dataset.k = o.k;
+      b.innerHTML = '<span class="cur" aria-hidden="true">▶</span><span class="k" aria-hidden="true">'+(n+1)+'</span><span></span>';
+      b.lastChild.textContent = o.t;
+      if (picks[idx] === o.k) b.classList.add("picked");
+      b.addEventListener("click", function(){ choose(o.k, b); });
+      box.appendChild(b);
+    });
+    locked = false;
+  }
+
+  function choose(k, btn){
+    if (locked) return; locked = true;
+    picks[idx] = k;
+    btn.classList.add("picked");
+    setTimeout(function(){
+      if (idx < QUESTIONS.length - 1){ idx++; renderQ(); }
+      else { finish(); }
+    }, REDUCED ? 60 : 240);
+  }
+
+  function score(){
+    var s = { a:0, b:0, c:0 };
+    picks.forEach(function(k, i){ s[k] += QUESTIONS[i].w; });
+    return s;
+  }
+
+  function finish(){
+    var s = score();
+    // 동점이면 마지막 문항(지금 마음과 가까운 문장)에서 고른 쪽이 우선
+    var last = picks[QUESTIONS.length-1];
+    var order = ["a","b","c"].sort(function(x, y){
+      if (s[y] !== s[x]) return s[y] - s[x];
+      if (x === last) return -1; if (y === last) return 1; return 0;
+    });
+    showResult(order[0], { scores: s, order: order });
+    try { history.replaceState(null, "", "?r=" + order[0]); } catch(e){}
+  }
+
+  // 받침 여부에 따라 조사 고르기 (청년 동아리 → 예요/는, 산울림 청년크루 → 예요/는)
+  function josa(word, withBatchim, without){
+    var code = word.charCodeAt(word.length - 1) - 0xAC00;
+    var has = code >= 0 && code <= 11171 && code % 28 !== 0;
+    return word + (has ? withBatchim : without);
+  }
+
+  function fillList(ul, items){
+    ul.innerHTML = "";
+    items.forEach(function(x){ var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
+  }
+
+  /* ───────── 결과 ───────── */
+  function showResult(top, detail){
+    var t = TYPES[top];
+    lastTop = top;
+    result.className = "screen result " + top;
+    drawSprite($("rSprite"), top);
+    $("rName").textContent = t.name;
+    $("rTag").textContent = t.tag;
+    fillList($("rChips"), t.chips);
+    $("rDesc").textContent = t.desc;
+    fillList($("rDo"), t.doList);
+    fillList($("rFit"), t.fitList);
+
+    var friend = !detail;
+    $("rFriend").hidden = !friend;
+    $("rIs").textContent = friend ? "친구의 청년 활동 클래스는" : "나의 청년 활동 클래스는";
+    $("statSec").hidden = friend;
+    $("shareBtn").hidden = friend;
+    $("retryBtn").textContent = friend ? "나도 테스트하기 ▶" : "CONTINUE? · 다시 하기";
+    $("retryBtn").className = friend ? "btn" : "btn ghost";
+
+    if (!friend){
+      var stats = $("stats"); stats.innerHTML = "";
+      detail.order.forEach(function(k){
+        var pct = Math.round(detail.scores[k] / TOTAL_W * 100);
+        var on = Math.round(pct / 10);
+        var cells = "";
+        for (var i = 0; i < 10; i++) cells += '<i class="'+(i < on ? "on" : "")+'"></i>';
+        var d = document.createElement("div"); d.className = "stat " + k;
+        d.innerHTML = '<div class="row"><span>'+TYPES[k].name+'</span><b>'+pct+'%</b></div><div class="track" aria-hidden="true">'+cells+'</div>';
+        stats.appendChild(d);
+      });
+      var second = detail.order[1];
+      var gap = detail.scores[top] - detail.scores[second];
+      $("rSecond").textContent = gap <= 1.5
+        ? "두 번째로 " + TYPES[second].name + "도 거의 비슷하게 잘 맞아요. 둘 다 눈여겨봐 두세요."
+        : "두 번째로 잘 맞는 활동은 " + josa(TYPES[second].name, "이에요", "예요") + ".";
+    }
+
+    renderBoard(top, friend);
+    $("toast").textContent = "";
+    show(result);
+  }
+
+  function formLink(top){
+    if (!CONFIG.infoFormUrl) return "";
+    var url = CONFIG.infoFormUrl;
+    if (CONFIG.infoFormResultEntry && top){
+      url += (url.indexOf("?") > -1 ? "&" : "?") + "usp=pp_url&" + CONFIG.infoFormResultEntry + "=" + encodeURIComponent(TYPES[top].name);
+    }
+    return url;
+  }
+
+  function linkBtn(cls, href, main, sub){
+    var a = document.createElement("a");
+    a.className = "btn block " + cls;
+    a.innerHTML = '<span class="txt"><span></span><small></small></span><span class="arr" aria-hidden="true">↗</span>';
+    a.querySelector(".txt > span").textContent = main;
+    a.querySelector("small").textContent = sub;
+    if (href){
+      a.href = href; a.target = "_blank"; a.rel = "noopener";
+    } else {
+      a.setAttribute("aria-disabled", "true");
+      a.querySelector("small").textContent = "신청서 링크를 준비하고 있어요";
+      a.querySelector(".arr").textContent = "…";
+    }
+    return a;
+  }
+
+  function renderBoard(top, friend){
+    var board = $("board"), t = TYPES[top];
+    var open = CONFIG.recruiting[top] && CONFIG.recruitUrl[top];
+    board.innerHTML = "";
+
+    var head = document.createElement("div"); head.className = "head";
+    head.innerHTML = '<p class="label">QUEST BOARD</p><span class="badge"></span>';
+    var badge = head.querySelector(".badge");
+    badge.className = "badge " + (open ? "open blink" : "soon");
+    badge.textContent = open ? "NEW! 모집 중" : "COMING SOON";
+    board.appendChild(head);
+
+    var h = document.createElement("h2");
+    var p = document.createElement("p");
+    var btns = document.createElement("div"); btns.className = "btns";
+
+    if (open){
+      h.textContent = "2027 " + t.name + " 모집이 열렸어요!";
+      p.textContent = friend
+        ? "지금 바로 지원할 수 있어요. 모집 공고에서 활동 내용과 일정, 신청 방법을 확인해 보세요."
+        : "딱 맞는 클래스가 지금 모집 중이에요. 모집 공고에서 활동 내용과 일정, 신청 방법을 확인하고 바로 지원해 보세요.";
+      btns.appendChild(linkBtn("amber", CONFIG.recruitUrl[top], "모집 공고 보고 지원하기", "2027 " + t.name + " 모집 안내 (노션)"));
+      btns.appendChild(linkBtn("ghost", formLink(top), "청년 활동 정보 신청서 남기기", "다른 청년 활동 모집 소식도 먼저 받아 보기"));
+    } else {
+      h.textContent = josa(t.name, "은", "는") + " 모집 준비 중이에요";
+      p.textContent = "아직 2027년 모집 전이에요. 산울림 청년 활동 정보 신청서를 남겨 두면 모집이 열릴 때 가장 먼저 연락드릴게요.";
+      btns.appendChild(linkBtn("", formLink(top), "청년 활동 정보 신청서 남기기", "모집이 열리면 연락받기 · 1분"));
+    }
+    board.appendChild(h); board.appendChild(p); board.appendChild(btns);
+
+    // 다른 클래스 중 지금 모집 중인 것 (사이드 퀘스트)
+    var others = ["a","b","c"].filter(function(k){ return k !== top && CONFIG.recruiting[k] && CONFIG.recruitUrl[k]; });
+    if (others.length){
+      var side = document.createElement("div"); side.className = "side";
+      others.forEach(function(k){
+        var row = document.createElement("div"); row.className = "row";
+        row.innerHTML = '<p class="small"><span class="label">SIDE QUEST</span><br><b></b> 지금 모집 중</p>';
+        row.querySelector("b").textContent = TYPES[k].name;
+        var a = document.createElement("a");
+        a.href = CONFIG.recruitUrl[k]; a.target = "_blank"; a.rel = "noopener"; a.className = "small";
+        a.textContent = "모집 공고 보기 ↗";
+        row.appendChild(a);
+        side.appendChild(row);
+      });
+      board.appendChild(side);
+    }
+
+    var center = document.createElement("p"); center.className = "note";
+    center.innerHTML = '산울림청소년센터가 궁금하다면 <a target="_blank" rel="noopener"></a>';
+    center.querySelector("a").href = CONFIG.centerUrl;
+    center.querySelector("a").textContent = "센터 소개 페이지 ↗";
+    board.appendChild(center);
+  }
+
+  /* ───────── 공유 ───────── */
+  function shareUrl(){
+    return location.origin + location.pathname + "?r=" + lastTop;
+  }
+  $("shareBtn").addEventListener("click", function(){
+    var t = TYPES[lastTop];
+    var text = "나에게 맞는 청년 활동은 「" + t.name + "」! " + t.tag + " 너의 클래스는?";
+    var url = shareUrl(), toast = $("toast");
+    if (navigator.share){
+      navigator.share({ title: "산울림 청년 퀘스트", text: text, url: url }).catch(function(){});
+      return;
+    }
+    var full = text + "\n" + url;
+    function fallback(){
+      var box = $("shareBox");
+      box.value = full; box.hidden = false; box.focus(); box.select();
+      toast.textContent = "자동 복사가 막혀 있어요. 아래 문구를 길게 눌러 복사해 주세요.";
+    }
+    function copy(){
+      try {
+        navigator.clipboard.writeText(full).then(function(){
+          toast.textContent = "결과 링크를 복사했어요. 친구에게 붙여 넣어 보세요!"; $("shareBox").hidden = true;
+        }, fallback);
+      } catch(e){ fallback(); }
+    }
+    if (navigator.share){
+      navigator.share({ title: "산울림 청년 퀘스트", text: text, url: url }).catch(function(err){
+        if (!err || err.name !== "AbortError") copy();
+      });
+      return;
+    }
+    copy();
+  });
+
+  /* ───────── 시작 ───────── */
+  function start(){
+    idx = 0; picks = [];
+    try { history.replaceState(null, "", location.pathname); } catch(e){}
+    show(quiz); renderQ();
+  }
+  $("startBtn").addEventListener("click", start);
+  $("backBtn").addEventListener("click", function(){ if (idx > 0){ idx--; renderQ(); } });
+  $("retryBtn").addEventListener("click", function(){
+    if (!$("statSec").hidden){ idx = 0; picks = []; try { history.replaceState(null, "", location.pathname); } catch(e){} show(intro); }
+    else start();
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (!quiz.hidden && /^[1-3]$/.test(e.key)){
+      var b = $("opts").children[+e.key - 1];
+      if (b) b.click();
+    }
+  });
+
+  // 초기화
+  buildScene();
+  drawSprite($("heroSprite"), "p");
+  document.querySelectorAll("[data-sprite]").forEach(function(svg){ drawSprite(svg, svg.getAttribute("data-sprite")); });
+  document.querySelectorAll("[data-badge]").forEach(function(el){
+    var k = el.getAttribute("data-badge");
+    var open = CONFIG.recruiting[k] && CONFIG.recruitUrl[k];
+    el.className = "badge " + (open ? "open" : "soon");
+    el.textContent = open ? "모집 중" : "모집 예정";
+  });
+  $("hudCenter").href = CONFIG.centerUrl;
+  $("footCenter").href = CONFIG.centerUrl;
+
+  setTimeout(function(){ var r = $("ready"); r.textContent = "READY!"; r.classList.add("blink"); }, REDUCED ? 0 : 1450);
+
+  // 공유받은 결과 링크(?r=a|b|c)로 들어온 경우
+  var m = /[?&]r=([abc])\b/.exec(location.search);
+  if (m) showResult(m[1], null);
+})();
+</script>
+</body>
+</html>
