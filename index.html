@@ -93,6 +93,9 @@ body[data-weather="clear"] .rainbow{opacity:.75}
 .hud .logo b{color:var(--amber-t);font-weight:400}
 .hud a.chip{font-size:.78rem;color:var(--ink);text-decoration:none;padding:3px 10px;border:2px solid var(--ink);background:var(--paper);white-space:nowrap}
 .hud a.chip:hover{background:var(--amber)}
+.hud-r{display:flex;gap:8px;align-items:center}
+.hud button.chip{font:inherit;font-size:.78rem;color:var(--ink);padding:3px 10px;border:2px solid var(--ink);background:var(--paper);white-space:nowrap;cursor:pointer}
+.hud button.chip[aria-pressed="false"]{color:var(--dim);border-color:var(--dim)}
 
 /* ───────── 공통 ───────── */
 .wrap{position:relative;z-index:10;max-width:640px;margin:0 auto;padding:28px 16px 72px}
@@ -288,7 +291,8 @@ body[data-weather="rain"] .wx-label{color:var(--c)}
 
 <header class="hud">
   <a class="logo" href="./" aria-label="처음으로">SANULLIM<b>.EXE</b> · 청년 퀘스트</a>
-  <a class="chip" id="hudCenter" href="https://sanullim-youth-center.vercel.app/" target="_blank" rel="noopener">센터 소개 ↗</a>
+  <span class="hud-r"><button type="button" class="chip" id="musicBtn" aria-pressed="true">♪ 음악 ON</button>
+  <a class="chip" id="hudCenter" href="https://sanullim-youth-center.vercel.app/" target="_blank" rel="noopener">센터 소개 ↗</a></span>
 </header>
 
 <main class="wrap">
@@ -1012,6 +1016,8 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
       }
     }
 
+    if (!friendMode) music.fanfare(); else music.stop();
+
     renderBoard(top, friendMode);
     $("toast").textContent = "";
     $("shareBox").hidden = true;
@@ -1132,8 +1138,107 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
 
   /* ───────── 이동 ───────── */
   function clearQuery(){ try { history.replaceState(null, "", location.pathname); } catch(e){} }
-  function goIntro(){ idx = 0; picks = []; clearQuery(); show(intro); }
-  function start(){ idx = 0; picks = []; clearQuery(); show(quiz); renderQ(); }
+  function goIntro(){ idx = 0; picks = []; clearQuery(); show(intro); if (window.__questMusic) window.__questMusic.stop(); }
+
+  /* ───────── 배경음악: 자체 작곡 8비트 모험곡 (C장조, 귀엽고 통통 튀게) ─────────
+     시작하기를 누르면 재생, 결과가 열리면 짧은 팡파레로 마무리. 오른쪽 위 ♪ 버튼으로 끄고 켜요. */
+  var music = (function(){
+    var AC = null, out = null, pulse = null, noise = null, timer = null, step = 0, nextT = 0, playing = false;
+    var on = true; try { on = localStorage.getItem("quest-music") !== "off"; } catch(e){}
+    var BPM = 138, SX = 60 / BPM / 4;
+    var N = function(n){ return 440 * Math.pow(2, (n - 69) / 12); };
+    var _ = null;
+    var ROOT = [48, 45, 41, 43, 48, 45, [41, 43], 48];
+    var LEAD = [
+      [72,_,72,76, 79,_,76,_, 81,_,79,_, 76,_,_,_],
+      [76,_,74,72, 74,_,76,_, 72,_,69,_, 72,_,_,_],
+      [77,_,77,81, 84,_,81,_, 79,_,77,_, 76,_,77,_],
+      [79,_,_,_, 74,_,76,_, 77,_,76,_, 74,_,71,_],
+      [72,_,72,76, 79,_,76,_, 81,_,79,_, 84,_,_,_],
+      [81,_,79,76, 79,_,81,_, 76,_,72,_, 69,_,72,_],
+      [77,_,76,_, 74,_,72,_, 74,_,76,_, 79,_,83,_],
+      [84,_,_,_, 79,_,76,_, 72,_,_,_, _,_,_,_]
+    ];
+    function ctx(){
+      if (!AC){
+        try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return null; }
+        out = AC.createGain(); out.gain.value = .5; out.connect(AC.destination);
+        // 25% 펄스파: 패미컴처럼 귀여운 음색
+        var n = 32, re = new Float32Array(n), im = new Float32Array(n);
+        for (var k = 1; k < n; k++) re[k] = 2 / (k * Math.PI) * Math.sin(k * Math.PI * .25);
+        pulse = AC.createPeriodicWave(re, im);
+        noise = AC.createBuffer(1, AC.sampleRate * .1, AC.sampleRate);
+        var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (AC.state === "suspended") AC.resume();
+      return AC;
+    }
+    function tone(f, t, d, vol, wave){
+      var o = AC.createOscillator(), g = AC.createGain();
+      if (wave === "pulse") o.setPeriodicWave(pulse); else o.type = wave;
+      o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + d * .6); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .02);
+    }
+    function tick(t, d, vol){
+      var src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+      src.buffer = noise; f.type = "highpass"; f.frequency.value = 8000;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      src.connect(f); f.connect(g); g.connect(out); src.start(t); src.stop(t + d + .02);
+    }
+    function schedule(){
+      if (!playing) return;
+      if (nextT < AC.currentTime) nextT = AC.currentTime + .05;
+      while (nextT < AC.currentTime + .15){
+        var bar = Math.floor(step / 16) % 8, i = step % 16, t = nextT;
+        var r = ROOT[bar]; if (r instanceof Array) r = r[i < 8 ? 0 : 1];
+        // 베이스: 쿵-짝 (근음 → 한 옥타브 위)
+        if (i % 4 === 0) tone(N(r), t, SX * 1.6, .28, "triangle");
+        if (i % 4 === 2) tone(N(r + 12), t, SX * 1.2, .18, "triangle");
+        // 멜로디: 음 길이만큼 이어서
+        var m = LEAD[bar][i];
+        if (m){
+          var len = 1; while (i + len < 16 && LEAD[bar][i + len] === null && len < 4) len++;
+          tone(N(m), t, SX * len * .9, .075, "pulse");
+          tone(N(m + 12), t + SX * .5, SX * .5, .02, "pulse"); // 반짝이는 메아리
+        }
+        // 살랑살랑 하이햇
+        if (i % 2 === 0) tick(t, .025, i % 4 === 2 ? .05 : .025);
+        step++; nextT += SX;
+      }
+    }
+    function start(){
+      if (!on || playing) return; if (!ctx()) return;
+      playing = true; step = 0; nextT = 0;
+      out.gain.cancelScheduledValues(AC.currentTime); out.gain.setValueAtTime(.5, AC.currentTime);
+      timer = setInterval(schedule, 25); schedule();
+    }
+    function stop(){
+      playing = false; clearInterval(timer); timer = null;
+      if (AC){ out.gain.setValueAtTime(out.gain.value, AC.currentTime); out.gain.linearRampToValueAtTime(0, AC.currentTime + .12); }
+    }
+    function fanfare(){
+      if (!on || !ctx()) return;
+      stop(); var t0 = AC.currentTime + .18;
+      out.gain.cancelScheduledValues(t0 - .05); out.gain.setValueAtTime(.5, t0 - .05);
+      [[72,.1],[76,.1],[79,.1],[84,.3],[79,.1],[84,.6]].reduce(function(t, n){
+        tone(N(n[0]), t, n[1] * .95, .09, "pulse"); tone(N(n[0] - 12), t, n[1] * .95, .12, "triangle"); return t + n[1];
+      }, t0);
+    }
+    function setOn(v){
+      on = v; try { localStorage.setItem("quest-music", v ? "on" : "off"); } catch(e){}
+      var b = document.getElementById("musicBtn");
+      b.textContent = v ? "♪ 음악 ON" : "♪ 음악 OFF"; b.setAttribute("aria-pressed", v ? "true" : "false");
+    }
+    return { start: start, stop: stop, fanfare: fanfare, setOn: setOn, isOn: function(){ return on; }, isPlaying: function(){ return playing; } };
+  })();
+  music.setOn(music.isOn()); window.__questMusic = music;
+  $("musicBtn").addEventListener("click", function(){
+    var v = !music.isOn(); music.setOn(v);
+    if (!v) music.stop(); else if (!quiz.hidden) music.start();
+  });
+
+  function start(){ idx = 0; picks = []; clearQuery(); show(quiz); renderQ(); music.start(); }
 
   $("startBtn").addEventListener("click", start);
   // 스테이지 뒤로 가기: 1단계에서는 처음 화면으로
