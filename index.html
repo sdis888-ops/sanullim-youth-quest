@@ -43,7 +43,8 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;font-size:80%}
+html{-webkit-text-size-adjust:100%;font-size:75%}
+html.res{font-size:70%}
 html,body{margin:0}
 body{background:var(--sky-3);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.75;min-height:100vh;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3,p,ul{margin:0}
@@ -123,7 +124,7 @@ body[data-weather="clear"] .rainbow{opacity:.75}
 
 /* ───────── 타이틀 ───────── */
 .title{text-align:center;padding-top:30px}
-.title h1{font-family:var(--font-big);font-weight:400;font-size:clamp(2.1rem,7.2vw,3.4rem);line-height:1.2;margin:12px 0 6px}
+.title h1{font-family:var(--font-big);font-weight:400;font-size:clamp(2.1rem,6.75vw,3.4rem);line-height:1.2;margin:12px 0 6px}
 .title h1 span{display:block}
 .t-green{color:#1faa55;text-shadow:3px 3px 0 #0f4d27}
 .t-amber{color:#ff9f1a;text-shadow:3px 3px 0 #7a4300}
@@ -191,7 +192,7 @@ body[data-weather="rain"] .wx-label{color:var(--c)}
 
 .dialog{position:relative;border:3px solid var(--ink);background:#fff;padding:22px 18px 18px;margin-bottom:22px;min-height:110px}
 .dialog .who{position:absolute;top:-15px;left:12px;background:var(--ink);color:var(--paper);font-size:.78rem;padding:0 10px;font-weight:700;line-height:1.9}
-.qtext{font-family:var(--font-big);font-weight:400;font-size:clamp(1.15rem,3.68vw,1.4rem);line-height:1.6}
+.qtext{font-family:var(--font-big);font-weight:400;font-size:clamp(1.15rem,3.45vw,1.4rem);line-height:1.6}
 .qtext .caret{display:inline-block;width:.55em;height:1em;background:var(--ink);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
 .opts{display:grid;gap:12px}
 .opt{position:relative;display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px 14px 14px;
@@ -216,7 +217,8 @@ body[data-weather="rain"] .wx-label{color:var(--c)}
 .unlock svg{width:112px;height:150px;margin:18px auto 10px;display:block;animation:pop .5s steps(5) both, bob 1.2s steps(2) .5s infinite}
 @keyframes pop{0%{transform:scale(.2)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 .unlock .is{font-size:.92rem;color:var(--muted)}
-.unlock h2{font-family:var(--font-big);font-weight:400;font-size:clamp(2rem,7.2vw,2.8rem);line-height:1.25;color:var(--rc);text-shadow:3px 3px 0 rgba(29,36,51,.22);margin:4px 0 6px}
+html.res .unlock h2{font-size:clamp(2rem,6.3vw,2.8rem)}
+.unlock h2{font-family:var(--font-big);font-weight:400;font-size:clamp(2rem,6.75vw,2.8rem);line-height:1.25;color:var(--rc);text-shadow:3px 3px 0 rgba(29,36,51,.22);margin:4px 0 6px}
 .unlock .tag{font-weight:700}
 .skills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
 .skills li{font-size:.84rem;padding:2px 10px;border:2px solid var(--rc);color:var(--rc);background:#fff}
@@ -917,6 +919,7 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
 
   /* ───────── 화면 전환 ───────── */
   function show(el){
+    document.documentElement.classList.toggle("res", el === result); // 결과 화면은 글씨를 조금 더 작게(70%)
     [intro, quiz, result].forEach(function(s){ s.hidden = (s !== el); });
     if (el !== quiz) setWeather("sun");
     window.scrollTo(0, 0);
