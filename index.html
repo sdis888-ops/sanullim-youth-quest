@@ -44,7 +44,6 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;font-size:75%}
-html.res{font-size:70%}
 html,body{margin:0}
 body{background:var(--sky-3);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.75;min-height:100vh;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3,p,ul{margin:0}
@@ -217,7 +216,6 @@ body[data-weather="rain"] .wx-label{color:var(--c)}
 .unlock svg{width:112px;height:150px;margin:18px auto 10px;display:block;animation:pop .5s steps(5) both, bob 1.2s steps(2) .5s infinite}
 @keyframes pop{0%{transform:scale(.2)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 .unlock .is{font-size:.92rem;color:var(--muted)}
-html.res .unlock h2{font-size:clamp(2rem,6.3vw,2.8rem)}
 .unlock h2{font-family:var(--font-big);font-weight:400;font-size:clamp(2rem,6.75vw,2.8rem);line-height:1.25;color:var(--rc);text-shadow:3px 3px 0 rgba(29,36,51,.22);margin:4px 0 6px}
 .unlock .tag{font-weight:700}
 .skills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
@@ -919,7 +917,6 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
 
   /* ───────── 화면 전환 ───────── */
   function show(el){
-    document.documentElement.classList.toggle("res", el === result); // 결과 화면은 글씨를 조금 더 작게(70%)
     [intro, quiz, result].forEach(function(s){ s.hidden = (s !== el); });
     if (el !== quiz) setWeather("sun");
     window.scrollTo(0, 0);
