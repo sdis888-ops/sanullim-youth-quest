@@ -806,10 +806,19 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
   }
 
   /* ───────── 결과 ───────── */
+  // 결과 본 횟수 집계 → Vercel Analytics 「Pages」 목록에 가상 주소로 쌓여요.
+  //   /result/club · /result/crew · /result/activist        : 테스트를 끝까지 해서 결과를 본 횟수
+  //   /shared/club · /shared/crew · /shared/activist        : 친구가 공유한 결과 링크로 들어와 본 횟수
+  var RESULT_SLUG = { a: "activist", b: "crew", c: "club" };
+  function trackResult(top, shared){
+    try { window.va("pageview", { route: (shared ? "/shared/" : "/result/") + "[type]", path: (shared ? "/shared/" : "/result/") + (RESULT_SLUG[top] || top) }); } catch(e){}
+  }
+
   function showResult(top, detail){
     var t = TYPES[top];
     lastTop = top;
     friendMode = !detail;
+    trackResult(top, !detail);
     result.className = "screen result " + top;
     drawSprite($("rSprite"), top);
     $("rName").textContent = t.name;
