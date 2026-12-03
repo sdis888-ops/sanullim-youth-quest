@@ -231,6 +231,9 @@ body[data-weather="rain"] .wx-label{color:var(--c)}
 .stat.a .track i.on{background:var(--a);border-color:var(--a)}
 .stat.b .track i.on{background:var(--b);border-color:var(--b)}
 .stat.c .track i.on{background:var(--c);border-color:var(--c)}
+.stat.j .track i.on{background:var(--amber);border-color:var(--amber-d)}
+.stat .nm{font-family:var(--font);font-weight:700}
+.stat .ed{margin-top:6px;font-size:.84rem;color:var(--muted)}
 .second{margin-top:12px;font-size:.86rem;color:var(--muted)}
 
 .board{border-color:var(--amber-d)}
@@ -381,9 +384,8 @@ body[data-weather="rain"] .wx-label{color:var(--c)}
         </div>
       </div>
       <div class="sec" id="statSec">
-        <h3>▸ STATUS · 내 마음 에너지</h3>
+        <h3>▸ ENERGY GET! · 획득한 에너지</h3>
         <div id="stats" class="stats"></div>
-        <p id="rSecond" class="second"></p>
       </div>
     </div>
 
@@ -499,63 +501,68 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
   };
 
   // ── 숨겨진 캐릭터 6종 ──
-  // 1등 성향(a·b·c)이 추천 활동을, 2등 성향이 그 안의 캐릭터를 정해요. (예: ab = 1등 a, 2등 b)
-  // 에너지 이름: a 돌봄 · b 회복 · c 창작
-  var ENERGY = { a: "돌봄 에너지", b: "회복 에너지", c: "창작 에너지" };
+  // 1등 에너지(a·b·c)가 추천 활동과 캐릭터 무리를, 2등 에너지가 그 안의 캐릭터를 정해요. (예: ab = 1등 a, 2등 b)
+  // 결과 화면에는 1등 에너지 하나와, 누구나 받는 「참여 에너지」만 보여 줘요.
+  var ENERGY = {
+    a: { name: "공감 에너지", icon: "💛", desc: "사람의 마음을 먼저 알아채는 힘" },
+    b: { name: "모험 에너지", icon: "⛰️", desc: "산으로 들로 일단 뛰쳐나가는 힘" },
+    c: { name: "아이디어 에너지", icon: "💡", desc: "통통 튀는 생각을 직접 해 보는 힘" }
+  };
+  var JOIN = { name: "참여 에너지", icon: "🙋", desc: "여기까지 와서 결과를 확인한 모두가 받는 에너지" };
   var PERSONAS = {
     ab: {
-      name: "포근한 담요형", slug: "blanket",
-      tag: "말없이 곁에 있어 주는 것만으로 마음이 놓이게 하는 사람",
-      chips: ["#공감력", "#편안함", "#조용한다정", "#쉼표같은사람"],
-      desc: "당신은 시끌벅적한 응원보다 조용한 '괜찮아?' 한마디가 더 어울리는 사람이에요. 함께 있으면 긴장이 풀리고, 이상하게 속 얘기를 하게 돼요. 사람을 챙기는 마음과 천천히 쉬어 가는 여유를 둘 다 가진 덕분에, 당신 곁은 늘 편안해요.",
+      emoji: "🐶", name: "쫄래쫄래 댕댕이", slug: "puppy",
+      tag: "누구든 반겨 주고, 어디든 같이 가 주는 다정한 친구",
+      chips: ["#반가움MAX", "#리액션장인", "#같이가요", "#꼬리흔들"],
+      desc: "당신은 처음 보는 사람에게도 먼저 웃어 주는 사람이에요. 누가 '나 이거 해 보고 싶어' 하면 '나도 갈래!' 하고 따라나서고, 옆에서 신나게 리액션해 주는 것만으로 분위기를 바꿔요. 당신이 있으면 다들 괜히 기분이 좋아져요.",
       traits: [
-        "친구가 힘들다고 하면 해결책보다 맛있는 걸 먼저 사 준다",
-        "약속 없는 날에도 누군가에게 안부 메시지 하나는 꼭 보낸다",
+        "친구가 부르면 일단 '콜!'부터 하고 본다",
+        "모임에서 소외된 사람이 있으면 자꾸 눈이 간다",
         "'너랑 있으면 편해'라는 말을 자주 듣는다"
       ],
       weak: [
-        "남의 감정을 너무 잘 느껴서 나까지 지칠 때가 있어요",
-        "내 기분은 뒤로 미루기 일쑤예요. 나를 덮어 줄 담요도 꼭 챙기세요"
+        "남 기분 맞추다 내 마음은 뒷전일 때가 있어요",
+        "거절을 잘 못 해서 약속이 겹치기도 해요. 가끔은 쉬어도 괜찮아요"
       ],
-      partner: "ca", why: "판을 벌이는 축제 기획자형이 신나게 달릴 때, 당신은 모두가 쉬어 갈 자리를 만들어 줘요."
+      partner: "bc", why: "모험왕 수달이 새로운 길을 찾으면, 당신은 누구보다 신나게 따라가 줘요. 둘이면 어디든 놀이터예요."
     },
     ac: {
-      name: "든든한 매니저형", slug: "manager",
-      tag: "번뜩이는 아이디어를 진짜 굴러가게 만드는 사람",
-      chips: ["#실무력", "#센스", "#믿고맡기는", "#일잘러"],
-      desc: "당신은 '좋다, 해 보자!'에서 끝나지 않고 '그럼 누가, 언제, 어떻게?'까지 챙기는 사람이에요. 앞에서 이끄는 사람 곁에서 빈틈을 먼저 발견하고 조용히 메워요. 당신이 있는 팀은 이상하게 일이 매끄럽게 끝나요.",
+      emoji: "🐿️", name: "챙김 장인 다람쥐", slug: "squirrel",
+      tag: "아이디어를 차곡차곡 모아 진짜로 굴러가게 만드는 꼼꼼이",
+      chips: ["#센스만점", "#준비성갑", "#믿고맡기는", "#일잘러"],
+      desc: "당신은 '좋다, 해 보자!'에서 끝나지 않고 '그럼 누가, 언제, 어떻게?'까지 챙기는 사람이에요. 다른 사람들이 놓친 빈틈을 먼저 발견하고 조용히 메워요. 당신이 있는 팀은 이상하게 일이 매끄럽게 끝나요.",
       traits: [
         "모임 공지, 정산, 장소 예약은 어느새 내 담당이 되어 있다",
-        "체크리스트를 만들 때 묘한 쾌감을 느낀다",
+        "가방에 늘 반창고, 물티슈, 보조배터리가 있다",
         "누가 '이거 어떻게 하지?' 하면 이미 방법을 찾고 있다"
       ],
       weak: [
         "다 챙기다 보니 정작 내 아이디어는 말 안 하고 넘어갈 때가 있어요",
         "완벽하게 하고 싶어서 혼자 늦게까지 붙잡고 있기도 해요"
       ],
-      partner: "cb", why: "아이디어가 넘치는 마이웨이 크리에이터형의 상상을, 당신이 현실로 착착 옮겨 줘요."
+      partner: "cb", why: "통통 개구리가 아이디어를 마구 던지면, 당신이 그걸 차곡차곡 모아 진짜로 만들어 줘요."
     },
     ba: {
-      name: "산책 메이트형", slug: "walkmate",
-      tag: "같이 걷다 보면 어느새 가장 편한 친구가 되는 사람",
-      chips: ["#같이걷자", "#편한사람", "#느린친화력", "#동네친구"],
-      desc: "당신은 바쁜 일상 속에서 숨 쉴 틈을 찾는 사람이에요. 혼자 쉬는 것도 좋지만, 마음 맞는 사람과 천천히 걸으며 이야기 나눌 때 가장 충전돼요. 처음엔 조용해 보여도, 한번 친해지면 오래 가는 진짜 친구가 되어 줘요.",
+      emoji: "🦌", name: "후다닥 고라니", slug: "gorani",
+      tag: "산이든 들이든 친구들과 우르르 뛰쳐나가는 에너자이저",
+      chips: ["#일단나가자", "#체력부자", "#같이뛰어", "#텐션업"],
+      desc: "당신은 '집에만 있기 아까운 날씨네!'가 입버릇인 사람이에요. 혼자보다 여럿이 같이 움직일 때 훨씬 신나고, 땀 한 번 흘리고 나면 처음 본 사람과도 금방 친구가 돼요. 당신이 '가자!' 하면 다들 신발 끈을 묶어요.",
       traits: [
-        "'산책 갈래?'가 나만의 최고의 약속 신청이다",
-        "친해지는 데 시간은 걸리지만, 한번 친해지면 오래 간다",
-        "카톡보다 만나서 걸으며 하는 대화가 더 편하다"
+        "날씨 좋은 날 집에 있으면 왠지 손해 보는 기분이다",
+        "운동 약속이 잡히면 전날부터 설렌다",
+        "같이 땀 흘린 사람과는 금방 친해진다"
       ],
       weak: [
-        "지쳐도 '괜찮아' 하고 버티다가 한 번에 방전될 때가 있어요",
-        "새로운 모임 앞에서 한참 망설여요. 한 걸음만 떼면 금방 녹아드는 타입이에요"
+        "신나서 달리다 보면 체력 방전이 한 번에 와요",
+        "가만히 앉아 있는 회의 시간은 조금 힘들어요"
       ],
-      partner: "ac", why: "든든한 매니저형이 약속을 잡아 주면, 당신은 그 길을 가장 즐겁게 만들어 줘요."
+      partner: "ca", why: "핵인싸 앵무새가 사람들을 모으면, 당신은 그 사람들을 데리고 밖으로 뛰쳐나가요. 둘이 만나면 최강 번개 모임!"
     },
     bc: {
-      name: "숲속 탐험가형", slug: "explorer",
-      tag: "새로운 길이 보이면 일단 가 보는 자유로운 사람",
-      chips: ["#호기심", "#도전", "#아웃도어", "#자유영혼"],
-      desc: "당신은 틀에 박힌 일상보다 처음 가 보는 길에서 에너지가 나는 사람이에요. 자연 속에서 몸을 움직이면 머리가 맑아지고, 거기서 '이거 해 볼까?' 하는 아이디어가 떠올라요. 쉬는 것도, 노는 것도 나만의 방식으로 즐길 줄 알아요.",
+      emoji: "🦦", name: "모험왕 수달", slug: "otter",
+      tag: "처음 가 보는 길에서 신나는 놀거리를 찾아내는 탐험가",
+      chips: ["#호기심", "#도전", "#아웃도어", "#즉흥여행"],
+      desc: "당신은 틀에 박힌 일상보다 처음 가 보는 길에서 에너지가 나는 사람이에요. 자연 속에서 몸을 움직이면 머리가 맑아지고, 거기서 '이거 해 볼까?' 하는 아이디어가 떠올라요. 노는 것도 나만의 방식으로 즐길 줄 알아요.",
       traits: [
         "여행 가면 계획표보다 우연히 들어간 골목길이 더 기억에 남는다",
         "새로운 운동이나 취미는 일단 한 번은 해 본다",
@@ -565,12 +572,12 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
         "관심이 금방 다른 곳으로 옮겨 가기도 해요",
         "혼자 너무 멀리 가 있을 때가 있어요. 가끔 뒤를 돌아 동료를 챙겨 보세요"
       ],
-      partner: "ab", why: "신나게 탐험하고 돌아왔을 때, 포근한 담요형이 따뜻하게 맞아 줘요."
+      partner: "ab", why: "당신이 새로운 길을 찾으면, 쫄래쫄래 댕댕이가 가장 먼저 따라와 줘요."
     },
     ca: {
-      name: "축제 기획자형", slug: "festival",
-      tag: "사람들을 모아 신나는 판을 벌이는 사람",
-      chips: ["#분위기메이커", "#기획력", "#함께라서", "#판벌이기"],
+      emoji: "🦜", name: "핵인싸 앵무새", slug: "parrot",
+      tag: "사람들을 모아 신나는 판을 벌이는 분위기 메이커",
+      chips: ["#분위기메이커", "#판벌이기", "#아이디어뱅크", "#말빨"],
       desc: "당신은 '우리 이거 같이 해 볼래?'라는 말을 자연스럽게 꺼내는 사람이에요. 좋아하는 걸 만드는 것도 즐겁지만, 그걸 여러 사람과 함께할 때 훨씬 신나요. 당신이 판을 깔면 어느새 사람들이 모여들어요.",
       traits: [
         "단톡방 이름을 새로 짓는 사람은 대부분 나다",
@@ -581,13 +588,13 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
         "벌여 놓은 판이 너무 많아서 늘 바빠요",
         "모두를 챙기려다 정작 내 컨디션은 놓치기도 해요"
       ],
-      partner: "ab", why: "신나게 달린 뒤에는 포근한 담요형 곁에서 충전해야 다음 판도 벌일 수 있어요."
+      partner: "ba", why: "당신이 판을 벌이면 후다닥 고라니가 사람들을 데리고 바로 뛰어나가요. 실행력 최강 조합이에요."
     },
     cb: {
-      name: "마이웨이 크리에이터형", slug: "creator",
-      tag: "좋아하는 것에 푹 빠져 나만의 결과물을 만드는 사람",
-      chips: ["#덕업일치", "#몰입력", "#취향확실", "#마이페이스"],
-      desc: "당신은 좋아하는 게 생기면 시간 가는 줄 모르고 파고드는 사람이에요. 남들이 정해 준 길보다 내 취향과 속도대로 만들 때 가장 빛나요. 머릿속에만 있던 '해 보고 싶다'를 결국 눈에 보이는 결과물로 만들어 내요.",
+      emoji: "🐸", name: "통통 개구리", slug: "frog",
+      tag: "머릿속 아이디어가 통통 튀어 결국 뭔가를 만들어 내는 사람",
+      chips: ["#아이디어폭발", "#덕업일치", "#몰입력", "#마이웨이"],
+      desc: "당신은 좋아하는 게 생기면 시간 가는 줄 모르고 파고드는 사람이에요. 머릿속에서 아이디어가 통통 튀어 다니고, 남들이 정해 준 길보다 내 방식대로 만들 때 가장 빛나요. '해 보고 싶다'를 결국 눈에 보이는 결과물로 만들어 내요.",
       traits: [
         "메모장에 '언젠가 해 볼 것' 목록이 꽤 길다",
         "좋아하는 얘기만 나오면 갑자기 말이 빨라진다",
@@ -597,7 +604,7 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
         "몰입하면 밥 먹는 것도 잊을 때가 있어요",
         "혼자 다 하려다 지칠 수 있어요. 같이할 동료가 있으면 훨씬 멀리 가요"
       ],
-      partner: "ac", why: "당신이 만든 아이디어를 든든한 매니저형이 세상에 내보낼 수 있게 정리해 줘요."
+      partner: "ac", why: "당신이 던진 아이디어를 챙김 장인 다람쥐가 차곡차곡 모아 진짜로 만들어 줘요."
     }
   };
 
@@ -960,7 +967,7 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
     trackResult(pk, !detail);
     result.className = "screen result " + top;
     drawSprite($("rSprite"), top);
-    $("rName").textContent = ps.name;
+    $("rName").textContent = ps.emoji + " " + ps.name;
     $("rTag").textContent = ps.tag;
     fillList($("rChips"), ps.chips);
     $("rDesc").textContent = ps.desc;
@@ -968,7 +975,7 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
     fillList($("rWeak"), ps.weak);
     drawSprite($("rPartnerSprite"), ps.partner.charAt(0));
     $("rPartner").innerHTML = "<b></b><br><span></span>";
-    $("rPartner").querySelector("b").textContent = PERSONAS[ps.partner].name;
+    $("rPartner").querySelector("b").textContent = PERSONAS[ps.partner].emoji + " " + PERSONAS[ps.partner].name;
     $("rPartner").querySelector("span").textContent = ps.why;
     $("rRecName").textContent = t.name;
     $("rRecTag").textContent = t.tag;
@@ -977,28 +984,22 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
 
     $("rFriend").hidden = !friendMode;
     $("rIs").textContent = friendMode ? "친구의 청년 캐릭터는" : "나의 청년 캐릭터는";
-    $("statSec").hidden = friendMode;
     $("shareBtn").hidden = friendMode;
     $("resBack").textContent = friendMode ? "◀ 처음 화면으로" : "◀ 마지막 스테이지로";
     $("retryBtn").textContent = friendMode ? "나도 테스트하기 ▶" : "CONTINUE? · 다시 하기";
     $("retryBtn").className = friendMode ? "btn" : "btn ghost";
 
-    if (!friendMode){
-      var stats = $("stats"); stats.innerHTML = "";
-      detail.order.forEach(function(k){
-        var pct = Math.round(detail.scores[k] / TOTAL_W * 100);
-        var on = Math.round(pct / 10);
-        var cells = "";
-        for (var i = 0; i < 10; i++) cells += '<i class="'+(i < on ? "on" : "")+'"></i>';
-        var d = document.createElement("div"); d.className = "stat " + k;
-        d.innerHTML = '<div class="row"><span>'+ENERGY[k]+'</span><b>'+pct+'%</b></div><div class="track" aria-hidden="true">'+cells+'</div>';
-        stats.appendChild(d);
-      });
-      var second = detail.order[1];
-      var gap = detail.scores[top] - detail.scores[second];
-      $("rSecond").textContent = "가장 큰 「" + ENERGY[top] + "」에 「" + ENERGY[second] + "」가 더해져서 " + josa(ps.name, "이", "가") + " 나왔어요."
-        + (gap <= 1.5 ? " 두 에너지가 거의 비슷해서, 추천 활동 「" + TYPES[second].name + "」도 눈여겨봐 두면 좋아요." : "");
-    }
+    var stats = $("stats"); stats.innerHTML = "";
+    [[top, ENERGY[top], "MAX"], ["j", JOIN, "+100"]].forEach(function(x){
+      var d = document.createElement("div"); d.className = "stat " + x[0];
+      var cells = ""; for (var i = 0; i < 10; i++) cells += '<i class="on"></i>';
+      d.innerHTML = '<div class="row"><span><span aria-hidden="true"></span> <b class="nm"></b></span><b></b></div><div class="track" aria-hidden="true">' + cells + '</div><p class="ed"></p>';
+      d.querySelector(".row > span > span").textContent = x[1].icon;
+      d.querySelector(".nm").textContent = x[1].name;
+      d.querySelector(".row > b").textContent = x[2];
+      d.querySelector(".ed").textContent = x[1].desc;
+      stats.appendChild(d);
+    });
 
     renderBoard(top, friendMode);
     $("toast").textContent = "";
@@ -1094,7 +1095,7 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
   /* ───────── 공유 ───────── */
   $("shareBtn").addEventListener("click", function(){
     var ps = PERSONAS[lastPk];
-    var text = "나의 청년 캐릭터는 「" + ps.name + "」! " + ps.tag + ". 너는 어떤 청년이야?";
+    var text = "나의 청년 캐릭터는 「" + ps.emoji + " " + ps.name + "」! " + ps.tag + ". 너는 어떤 청년이야?";
     var url = location.origin + location.pathname + "?r=" + lastPk, toast = $("toast");
     var full = text + "\n" + url;
     function fallback(){
