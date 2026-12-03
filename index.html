@@ -850,13 +850,153 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
       ".SCCCCYCCCS."
     ].concat(LEGS)
   };
+  /* 결과 화면 동물 캐릭터 (12×16 픽셀) */
+  var ANIMAL_BASE = {"K": "#10131f", "W": "#ffffff", "N": "#ff8fa3", "Z": "#e0482f", "Y": "#ffd84a"};
+  var ANIMALS = {
+    puppy: { pal: {"O": "#c98a4b", "o": "#8a5a2b", "L": "#f3d9b1"}, rows: [
+      "............",
+      ".oo......oo.",
+      ".ooOOOOOOoo.",
+      ".ooOOOOOOoo.",
+      ".ooOKOOKOoo.",
+      ".oOOOOOOOOo.",
+      "..OLLKKLLO..",
+      "..OLLLLLLO..",
+      "...LLZZLL...",
+      "....OOOO....",
+      "...OOLLOO...",
+      "..OOLLLLOO..",
+      "..OOLLLLOO..",
+      "..OOOOOOOO..",
+      "..LL.OO.LL..",
+      "............"] },
+    squirrel: { pal: {"O": "#d9822b", "o": "#9c5413", "L": "#f6dcb8"}, rows: [
+      "..O..O..oo..",
+      "..OO.OOoooo.",
+      "..OOOOOooooo",
+      ".OOKOOKOoooo",
+      ".OOOOOOOOooo",
+      ".OLLKKLLOooo",
+      "..LLLLLL.ooo",
+      "...OOOO..ooo",
+      "..OLLLLO.ooo",
+      "..OLLLLOooo.",
+      "..OLLLLOoo..",
+      "..OLLLLOo...",
+      "..OOOOOO....",
+      "..OO..OO....",
+      "..oo..oo....",
+      "............"] },
+    gorani: { pal: {"O": "#c79a5e", "o": "#8f6a3a", "L": "#efdcbc"}, rows: [
+      ".oo......oo.",
+      ".oOo....oOo.",
+      "..oOOOOOOo..",
+      "..OOOOOOOO..",
+      "..OKOOOOKO..",
+      "..OOOOOOOO..",
+      "...OLKKLO...",
+      "...LWLLWL...",
+      "....LLLL....",
+      "...OOOOOO...",
+      "..OOLLLLOO..",
+      "..OOLLLLOO..",
+      "..OOOOOOOO..",
+      "..OO....OO..",
+      "..KK....KK..",
+      "............"] },
+    otter: { pal: {"O": "#8b5e3c", "o": "#5e3d24", "L": "#e6c9a3"}, rows: [
+      "............",
+      "..oo....oo..",
+      "..oOOOOOOo..",
+      ".OOOOOOOOOO.",
+      ".OOKOOOOKOO.",
+      ".OLLLLLLLLO.",
+      ".OLLLKKLLLO.",
+      "..LLLLLLLL..",
+      "...OOOOOO...",
+      "..OOLYYLOO..",
+      ".OOLYWWYLOO.",
+      "..OLLYYLLO..",
+      "..OOLLLLOO..",
+      "..OOOOOOOO..",
+      "..oo....oo..",
+      "............"] },
+    parrot: { pal: {"O": "#3ecf6e", "o": "#1f8f4c", "L": "#ffd84a", "R": "#e0482f", "B": "#3d6fd1"}, rows: [
+      "....RRRR....",
+      "...RRRRRR...",
+      "..OOOOOOOO..",
+      "..OWKOOOOO..",
+      "..OKKOOOYY..",
+      "..OOOOOOYYY.",
+      "..OOOOOOOY..",
+      "..oOOOOOOo..",
+      ".ooOLLLLOoo.",
+      ".ooOLLLLOoo.",
+      ".ooOLLLLOoo.",
+      "..oOOOOOOo..",
+      "...BBBBBB...",
+      "....BBBB....",
+      "....YY.YY...",
+      "............"] },
+    frog: { pal: {"O": "#5ccf4a", "o": "#2f8f2a", "L": "#d8f5b0"}, rows: [
+      "............",
+      ".WWW....WWW.",
+      ".WKW....WKW.",
+      ".OOOOOOOOOO.",
+      "OOOOOOOOOOOO",
+      "OONOOOOOONOO",
+      "OOKOOOOOOKOO",
+      ".OOKKKKKKOO.",
+      "..OOOOOOOO..",
+      "..OLLLLLLO..",
+      ".oOLLLLLLOo.",
+      ".oOLLLLLLOo.",
+      "..OOOOOOOO..",
+      ".oo.o..o.oo.",
+      "oo........oo",
+      "............"] },
+    cat: { pal: {"O": "#f0a14a", "o": "#c26f1e", "L": "#fff1dc"}, rows: [
+      "............",
+      ".O........O.",
+      ".OO......OO.",
+      ".ONOOOOOONO.",
+      ".OOOoOOoOOO.",
+      ".OOKOOOOKOO.",
+      ".OOOOOOOOOO.",
+      "KOLLLNNLLLOK",
+      "..LLLKKLLL..",
+      "...OOOOOO...",
+      "..OOLLLLOO.o",
+      "..OoLLLLoO.o",
+      "..OOLLLLOOo.",
+      "..OOOOOOOO..",
+      "..LL....LL..",
+      "............"] },
+    panda: { pal: {"O": "#ffffff", "o": "#1d2433", "L": "#f2f2f2"}, rows: [
+      "............",
+      ".oo......oo.",
+      ".ooOOOOOOoo.",
+      "..OOOOOOOO..",
+      ".OooOOOOooO.",
+      ".OoWoOOoWoO.",
+      ".OOOOOOOOOO.",
+      "..OOOooOOO..",
+      "...OOOOOO...",
+      "..oooooooo..",
+      ".ooOOOOOOoo.",
+      ".ooOOOOOOoo.",
+      "..oOOOOOOo..",
+      "..oooooooo..",
+      "..oo....oo..",
+      "............"] }
+  };
   function drawSprite(svg, key){
-    var rows = SPRITES[key], out = "";
+    var an = ANIMALS[key], rows = an ? an.rows : SPRITES[key], out = "";
     for (var y = 0; y < rows.length; y++){
       for (var x = 0; x < rows[y].length; x++){
         var ch = rows[y][x];
         if (ch === ".") continue;
-        var fill = ch === "C" ? BODY_COLOR[key] : PAL[ch];
+        var fill = an ? (an.pal[ch] || ANIMAL_BASE[ch]) : ch === "C" ? BODY_COLOR[key] : PAL[ch];
         out += '<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+fill+'"/>';
       }
     }
@@ -1046,16 +1186,16 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
     friendMode = !detail;
     trackResult(pk, !detail);
     result.className = "screen result " + top;
-    drawSprite($("rSprite"), top === "d" ? "p" : top);
-    $("rName").textContent = ps.emoji + " " + ps.name;
+    drawSprite($("rSprite"), ps.slug);
+    $("rName").textContent = ps.name;
     $("rTag").textContent = ps.tag;
     fillList($("rChips"), ps.chips);
     $("rDesc").textContent = ps.desc;
     fillList($("rTraits"), ps.traits);
     fillList($("rWeak"), ps.weak);
-    drawSprite($("rPartnerSprite"), ps.partner.charAt(0) === "d" ? "p" : ps.partner.charAt(0));
+    drawSprite($("rPartnerSprite"), PERSONAS[ps.partner].slug);
     $("rPartner").innerHTML = "<b></b><br><span></span>";
-    $("rPartner").querySelector("b").textContent = PERSONAS[ps.partner].emoji + " " + PERSONAS[ps.partner].name;
+    $("rPartner").querySelector("b").textContent = PERSONAS[ps.partner].name;
     $("rPartner").querySelector("span").textContent = ps.why;
     $("rRecName").textContent = t.name;
     $("rRecTag").textContent = t.tag;
@@ -1095,8 +1235,8 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
     sc.hidden = !detail;
     if (detail){
       var p2 = PERSONAS[detail.second];
-      drawSprite($("rSecondSprite"), detail.second.charAt(0) === "d" ? "p" : detail.second.charAt(0));
-      $("rSecondName").textContent = p2.emoji + " " + p2.name;
+      drawSprite($("rSecondSprite"), p2.slug);
+      $("rSecondName").textContent = p2.name;
       $("rSecondTag").textContent = p2.tag;
     }
     // 두 번째 캐릭터가 찰떡 파트너와 같으면 한 번만 보여 줘요
