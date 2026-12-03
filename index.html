@@ -386,6 +386,7 @@ body[data-weather="rain"] .wx-label{color:var(--c)}
       <div class="sec" id="statSec">
         <h3>▸ ENERGY GET! · 획득한 에너지</h3>
         <div id="stats" class="stats"></div>
+        <p id="rSecond" class="second" hidden></p>
       </div>
     </div>
 
@@ -1000,6 +1001,16 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
       d.querySelector(".ed").textContent = x[1].desc;
       stats.appendChild(d);
     });
+
+    // 1·2등 에너지가 거의 비슷하면 다른 활동도 살짝 권해요 (내가 직접 한 결과에서만)
+    var hint = $("rSecond"); hint.hidden = true;
+    if (!friendMode){
+      var second = detail.order[1];
+      if (detail.scores[top] - detail.scores[second] <= 1.5){
+        hint.textContent = "다른 에너지도 거의 비슷하게 나왔어요. 「" + TYPES[second].name + "」 활동도 눈여겨봐 두면 좋아요.";
+        hint.hidden = false;
+      }
+    }
 
     renderBoard(top, friendMode);
     $("toast").textContent = "";
