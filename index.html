@@ -445,6 +445,10 @@ var CONFIG = {
   // 2027 청년 동아리 모집 공고 (노션)
   clubRecruitUrl: "https://sanullim-youth-crew.notion.site/eebe1c8982448226ba4581a562551abb?source=copy_link",
 
+  // 2027 산울림 청년크루 참가 신청서 (구글폼) 와 모집 안내 (노션)
+  crewFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeEMuQShI1vkYF75y8lR6hII56XScPy6-ANH1xI7iGJSmtTLA/viewform",
+  crewGuideUrl: "https://sanullim-youth-crew.notion.site/43ee1c898244816c9000e0473d104eba",
+
   // 산울림 청년 활동 정보 신청서 (구글폼 '응답 링크', .../viewform 으로 끝나는 주소)
   infoFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScWkWSf6aD0uZi4PCeEuMF8Mz_poQzU5f0s5ZC2e1NOb2ck_w/viewform",
 
@@ -456,17 +460,23 @@ var CONFIG = {
   centerUrl: "https://sanullim-youth-center.vercel.app/",
 
   // 지금 모집 중인 활동 (모집이 열리면 true 로 바꾸고 recruitUrl 을 채워 주세요)
-  recruiting: { a: false, b: false, c: true },
-  recruitUrl: { a: "", b: "", c: "" }, // c 는 위 clubRecruitUrl 을 씁니다
+  //  청년크루(b)는 2027. 2. 13. 마감이에요. 마감 뒤에는 b 를 false 로 바꿔 주세요.
+  recruiting: { a: false, b: true, c: true },
+  recruitUrl: { a: "", b: "", c: "" }, // b 는 crewFormUrl, c 는 clubRecruitUrl 을 씁니다
   // 모집 중일 때 결과 화면에 보여 줄 신청 조건 (비워 두면 안 보임)
   recruitRule: {
-    a: "", b: "",
+    a: "",
+    b: "<b>📋 신청 조건</b><ul>" +
+       "<li><b>혼자서도 신청 가능</b> (1993년생~2008년생 청년, 15명 모집)</li>" +
+       "<li>신청 마감: <b>2027. 2. 13.(토)</b></li>" +
+       "<li>신청서 접수 후 개별 면담을 거쳐 2. 27.(토)에 결과를 알려 드려요.</li></ul>",
     c: "<b>📋 신청 조건</b><ul>" +
-       "<li><b>3인 이상 모이면 신청 가능</b> (부천시 관내 청년, 2008년생~1993년생)</li>" +
+       "<li><b>3인 이상 모이면 신청 가능</b> (1993년생~2008년생 청년)</li>" +
        "<li>혼자서는 신청할 수 없어요.</li>" +
        "<li>동아리원을 모집하고 싶다면 센터 담당자와 별도 협의가 필요해요. (032-344-4480)</li></ul>"
   }
 };
+CONFIG.recruitUrl.b = CONFIG.recruitUrl.b || CONFIG.crewFormUrl;
 CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
 
 (function(){
@@ -1320,10 +1330,17 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
       btns.appendChild(linkBtn("amber", formLink(top), "활동 정보 신청서 남기기", "1분 · 모집 소식만 먼저 받아 보기"));
     } else if (open){
       h.textContent = "2027 " + t.name + " 모집이 열렸어요!";
-      p.textContent = friend
+      p.textContent = top === "b"
+        ? "등산을 하며 가까워지는 청년크루예요. 아래 버튼을 누르면 참가 신청서로 바로 이어져요."
+        : friend
         ? "지금 바로 지원할 수 있어요. 모집 공고에서 활동 내용과 일정, 신청 방법을 확인해 보세요."
         : "나에게 딱 맞는 활동이 지금 모집 중이에요. 모집 공고에서 활동 내용과 일정, 신청 방법을 확인하고 바로 지원해 보세요.";
-      btns.appendChild(linkBtn("amber", CONFIG.recruitUrl[top], "모집 공고 보고 지원하기", "2027 " + t.name + " 모집 안내 (노션)"));
+      if (top === "b"){
+        btns.appendChild(linkBtn("amber", CONFIG.recruitUrl.b, "청년크루 참가 신청서 쓰기", "2. 13.(토) 마감 · 구글폼"));
+        btns.appendChild(linkBtn("ghost", CONFIG.crewGuideUrl, "모집 안내 자세히 보기", "일정 · 활동 내용 (노션)"));
+      } else {
+        btns.appendChild(linkBtn("amber", CONFIG.recruitUrl[top], "모집 공고 보고 지원하기", "2027 " + t.name + " 모집 안내 (노션)"));
+      }
       btns.appendChild(linkBtn("ghost", formLink(top), "청년 활동 정보 신청서 남기기", "다른 청년 활동 모집 소식도 먼저 받아 보기"));
     } else {
       h.textContent = josa(t.name, "은", "는") + " 모집 준비 중이에요";
@@ -1344,11 +1361,11 @@ CONFIG.recruitUrl.c = CONFIG.recruitUrl.c || CONFIG.clubRecruitUrl;
       var side = document.createElement("div"); side.className = "side";
       others.forEach(function(k){
         var row = document.createElement("div"); row.className = "row";
-        row.innerHTML = '<p class="small"><span class="label">SIDE QUEST</span><br><b></b> 지금 모집 중' + (k === "c" ? ' · 3인 이상 모이면 신청' : '') + '</p>';
+        row.innerHTML = '<p class="small"><span class="label">SIDE QUEST</span><br><b></b> 지금 모집 중' + (k === "c" ? ' · 3인 이상 모이면 신청' : k === "b" ? ' · 혼자서도 신청, 2. 13. 마감' : '') + '</p>';
         row.querySelector("b").textContent = TYPES[k].name;
         var a = document.createElement("a");
         a.href = CONFIG.recruitUrl[k]; a.target = "_blank"; a.rel = "noopener"; a.className = "small";
-        a.textContent = "모집 공고 보기 ↗";
+        a.textContent = k === "b" ? "참가 신청서 쓰기 ↗" : "모집 공고 보기 ↗";
         row.appendChild(a);
         side.appendChild(row);
       });
